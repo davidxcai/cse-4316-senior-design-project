@@ -49,8 +49,6 @@ const letters = (chars: string): Item[] => [...chars].map((char) => ({ kind: "le
 const numbers = (from: number, to: number): Item[] =>
   Array.from({ length: to - from + 1 }, (_, i) => ({ kind: "number", value: from + i }));
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
 /** Union of the lessons' items, first occurrence wins, order kept. */
 function mergeItems(lessons: readonly Lesson[]): Item[] {
   const seen = new Set<string>();
@@ -75,30 +73,22 @@ type LessonSpec = { n: number; title: string; items: Item[] };
 
 const LESSON_SPECS: Record<number, LessonSpec[]> = {
   1: [
-    {
-      n: 1,
-      title: "Greetings",
-      items: signs("HELLO", "NICE", "MEET", "NAME", "MY", "YOUR", "DEAF", "HEARING", "YES", "NO", "THANK-YOU", "PLEASE", "SORRY"),
-    },
-    // curriculum.md: "fist" letters A, S, T, M, N, E first
-    { n: 2, title: "Alphabet", items: [...letters("ASTMNE"), ...letters(ALPHABET.replace(/[ASTMNE]/g, ""))] },
-    { n: 3, title: "Numbers 1–15", items: numbers(1, 15) },
-    {
-      n: 4,
-      title: "Shapes & Colors",
-      items: signs("SAME", "DIFFERENT", "CIRCLE", "SQUARE", "TRIANGLE", "RED", "BLUE", "GREEN", "YELLOW", "BLACK", "WHITE"),
-    },
+    { n: 1, title: "Greetings", items: signs("HELLO", "THANK-YOU", "PLEASE", "SORRY", "YES", "NO") },
+    { n: 2, title: "Letters A–E", items: letters("ABCDE") },
+    { n: 3, title: "Meeting Someone", items: signs("NAME", "MY", "YOUR", "NICE", "MEET", "DEAF", "HEARING") },
+    { n: 4, title: "Numbers 1–10", items: numbers(1, 10) },
   ],
 };
 
 type UnitSpec = { id: number; title: string; description: string; optional?: boolean };
 
 const UNIT_SPECS: UnitSpec[] = [
-  { id: 1, title: "Introducing Oneself", description: "Greetings, alphabet, numbers 1–15, colors" },
+  { id: 1, title: "Introducing Oneself", description: "Greetings, letters A–E, meeting someone, numbers 1–10" },
 ];
 
-/** Review checkpoints (curriculum.md, SJSU pacing): which unit they close and which units they cover. */
-// Units 2-6 and their reviews (A, B, Final) live on the units-2-6 branch.
+/** Review checkpoints (curriculum.md): which unit they close and which units they cover. */
+// Units 2-10 and their reviews (A after 3, B after 6, Final after 10) aren't ported yet; the units-2-6 branch
+// still follows the old 6-unit plan.
 const REVIEWS: { unitId: number; id: string; title: string; covers: number[] }[] = [];
 
 // ---------------------------------------------------------------------------

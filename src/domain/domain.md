@@ -6,7 +6,20 @@ progress from these three modules, applied to the `lesson_completions` rows.
 ## curriculum.ts
 
 `UNITS` is transcribed from curriculum.md "## Unit lesson plans" (vocabulary track only; M2 sentence work isn't
-modeled). Each unit's rows are its lessons, then a **Unit Quiz** (`N.quiz`, every unit, L.6), then a review
+modeled).
+
+**Current status (2026-11-29): only Unit 1 ships.** `UNITS` holds Unit 1 of the 10-unit plan alone: 1.1 Greetings
+(6 signs), 1.2 Letters A–E, 1.3 Meeting Someone (7 signs), 1.4 Numbers 1–10 and `1.quiz` (all 28 items, sampled).
+`REVIEWS` is empty. Units 2–10 aren't ported yet. The `units-2-6` branch still follows the old 6-unit plan, so the
+Unit 2–6 notes below describe that branch.
+
+**Id reuse (2026-11-29):** the Unit 1 rework reused ids 1.2–1.4 for new content (1.2 was Alphabet, 1.3 Numbers,
+1.4 Shapes & Colors). This broke the rule below once, before launch. Migration
+`20261129120000_clear_old_unit1_progress.sql` deletes all Unit 1 completions and resume points (and weak signs for
+items that left Unit 1), so no old row counts for the new lessons. Unit 1 can be finished end to end (checked by simulating every row in both modes; see
+lessonPlan.md for the one camera-mode gap).
+
+Each unit's rows are its lessons, then a **Unit Quiz** (`N.quiz`, every unit, L.6), then a review
 checkpoint where the curriculum puts one (L.7): `2.review` (Review A, units 1–2), `4.review` (Review B, 3–4),
 `5.final` (Final Review, 1–5). Quiz and review items are the deduplicated union of the covered lessons' items.
 They mix letters and digits, so the lesson page must split them before building an `allowed` list (see
@@ -18,9 +31,10 @@ against it. Add new rows with new ids instead. The DB only checks the id format,
 `minutes` = `MINUTES_PER_LESSON` (5) × row count. That's a guess, to be tuned once real sessions are timed.
 
 Mapping choices:
-- Ranges are expanded: `1–15`, `16–29`, `30–66`, `67–100` become number items, and `MONDAY–SUNDAY` becomes the
+- Ranges are expanded: `1–10`, `11–29`, `30–66`, `67–100` become number items, and `MONDAY–SUNDAY` becomes the
   seven day signs.
-- 1.2 orders the letters with the "fist" letters A S T M N E first, as curriculum.md says.
+- Letters are taught in alphabetical chunks split at the motion letters (A–E, F–J, K–O, P–T, U–Z), one per unit
+  in Units 1–5, so look-alike letters land in different lessons.
 - 2.1 "SIGN (ASL)" becomes two signs, `SIGN` and `ASL`. The recognition README tracks ASL as its own sign
   (it isn't in any dataset).
 - 2.4 "double letters" is a skill, not an item, so it adds nothing beyond D G H K P Q R U V.
@@ -31,7 +45,7 @@ Mapping choices:
   Unit 6 still gets a quiz row so every unit has the same shape. Its quiz is empty for now.
 - Glosses keep curriculum.md spelling (`THANK-YOU`, `DON'T-LIKE`, `NOT-YET`, `DORM`, `BIKE`). Recognition
   normalizes and aliases them. Nothing here filters by `isRecognizable`. That's the lesson page's job.
-- Titles are shortened for row display ("Shapes & Colors" instead of "Shapes, colors, same/different").
+- Titles are shortened for row display ("Meeting Someone", "Letters A–E").
 
 ## progress.ts
 

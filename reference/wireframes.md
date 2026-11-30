@@ -107,7 +107,7 @@ Content describing what the project aims to do. Copy is TBD.
 │              │ ┌──────────────────────────────────────────┐ │
 │              │ │ [01] UNIT 1 · In progress              > │ │
 │              │ │      Introducing Oneself                 │ │
-│              │ │      Greetings, alphabet, numbers 1–15   │ │
+│              │ │      Greetings, alphabet, numbers 1–10   │ │
 │              │ │      ▤ 4   ◷ 20m   ▬▬▬▬▬▬──────          │ │
 │              │ └──────────────────────────────────────────┘ │
 │              │ ┌ [02] UNIT 2 ─────────────────────────── > ┐ │
@@ -142,7 +142,7 @@ Opened from a unit row's arrow on Home. Shows one unit's lessons and checkpoints
 │              │ ├──────────────────────────────────────────┤ │
 │              │ │ ✓  1.2  Alphabet           ✋ 26       > │ │
 │              │ ├──────────────────────────────────────────┤ │
-│              │ │ ●  1.3  Numbers 1–15       ✋ 15       > │ │
+│              │ │ ●  1.3  Numbers 1–10       ✋ 10       > │ │
 │              │ ├──────────────────────────────────────────┤ │
 │              │ │ 🔒 1.4  Shapes & Colors    ✋ 11         │ │
 │              │ ├──────────────────────────────────────────┤ │
@@ -265,7 +265,7 @@ Opened from a lesson row. Focus mode: the sidebar starts collapsed to the icon r
 | S.21 | Show what the model thought you signed, on ✗ | [keep] |
 | S.22 | Confidence score display | [keep] |
 | S.23 | Failed signs are saved for Practice "Weak" mode (see 4) | [keep] |
-| S.30 | Items with no recognition support skip the Produce step and don't block lesson completion (today: numbers 10 and 12–29) | [keep] |
+| S.30 | Items with no recognition support skip the Produce step and don't block lesson completion (today: nothing in Unit 1; on the `units-2-6` branch, ASL and numbers 16–29) | [keep] |
 
 > note: S.30 is temporary. We'll revisit once there's data for those numbers.
 
@@ -318,7 +318,7 @@ Free practice with no lesson structure. Uses only signs from lessons the user ha
 │              │ ▾ Unit 1                                     │
 │              │   ☑ 1.1 Greetings      ✋ 13                  │
 │              │   ☑ 1.2 Alphabet       ✋ 26                  │
-│              │   ☐ 1.3 Numbers 1–15   ✋ 15                  │
+│              │   ☐ 1.3 Numbers 1–10   ✋ 10                  │
 │              │ ▸ Unit 2  🔒                                  │
 │              │                                              │
 │              │                                [▶ Start]     │

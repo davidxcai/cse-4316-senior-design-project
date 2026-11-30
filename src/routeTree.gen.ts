@@ -18,6 +18,7 @@ import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicSignInRouteImport } from './routes/_public/sign-in'
 import { Route as PublicSignUpRouteImport } from './routes/_public/sign-up'
 import { Route as DevRecognizerRouteImport } from './routes/dev/recognizer'
+import { Route as DevTestRouteImport } from './routes/dev/test'
 import { Route as AppLessonLessonIdRouteImport } from './routes/_app/lesson.$lessonId'
 import { Route as AppUnitUnitIdRouteImport } from './routes/_app/unit.$unitId'
 
@@ -64,6 +65,11 @@ const DevRecognizerRoute = DevRecognizerRouteImport.update({
   path: '/dev/recognizer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevTestRoute = DevTestRouteImport.update({
+  id: '/dev/test',
+  path: '/dev/test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppLessonLessonIdRoute = AppLessonLessonIdRouteImport.update({
   id: '/lesson/$lessonId',
   path: '/lesson/$lessonId',
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof PublicSignInRoute
   '/sign-up': typeof PublicSignUpRoute
   '/dev/recognizer': typeof DevRecognizerRoute
+  '/dev/test': typeof DevTestRoute
   '/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/unit/$unitId': typeof AppUnitUnitIdRoute
 }
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof PublicSignInRoute
   '/sign-up': typeof PublicSignUpRoute
   '/dev/recognizer': typeof DevRecognizerRoute
+  '/dev/test': typeof DevTestRoute
   '/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/unit/$unitId': typeof AppUnitUnitIdRoute
 }
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/_public/sign-in': typeof PublicSignInRoute
   '/_public/sign-up': typeof PublicSignUpRoute
   '/dev/recognizer': typeof DevRecognizerRoute
+  '/dev/test': typeof DevTestRoute
   '/_public/': typeof PublicIndexRoute
   '/_app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/_app/unit/$unitId': typeof AppUnitUnitIdRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/dev/recognizer'
+    | '/dev/test'
     | '/lesson/$lessonId'
     | '/unit/$unitId'
   fileRoutesByTo: FileRoutesByTo
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/dev/recognizer'
+    | '/dev/test'
     | '/lesson/$lessonId'
     | '/unit/$unitId'
   id:
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/_public/sign-in'
     | '/_public/sign-up'
     | '/dev/recognizer'
+    | '/dev/test'
     | '/_public/'
     | '/_app/lesson/$lessonId'
     | '/_app/unit/$unitId'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
   DevRecognizerRoute: typeof DevRecognizerRoute
+  DevTestRoute: typeof DevTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -220,6 +233,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevRecognizerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dev/test': {
+      id: '/dev/test'
+      path: '/dev/test'
+      fullPath: '/dev/test'
+      preLoaderRoute: typeof DevTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/lesson/$lessonId': {
       id: '/_app/lesson/$lessonId'
       path: '/lesson/$lessonId'
@@ -274,6 +294,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
   DevRecognizerRoute: DevRecognizerRoute,
+  DevTestRoute: DevTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

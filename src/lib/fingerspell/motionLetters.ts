@@ -1,18 +1,12 @@
 import type { Frame } from "../../types/sign";
 
 /**
- * Stopgap recognizer for the two moving letters, J and Z, until there is multi-signer motion data to train on.
+ * Superseded rule-based recognizer for the moving letters J and Z.
  *
- * A clip passes when:
- *  1. the dominant hand holds the right handshape (J: pinky "I"; Z: index point) for long enough, and
- *  2. the traced point (J: pinky tip, Z: wrist) moves enough (not a static I or D/1), and
- *  3. its path matches a reference stroke shape (J: down then hook; Z: across, diagonal back, across).
- *
- * Reference shapes come from the standard letter definitions, not from anyone's recordings. Paths are compared
- * mirror-invariantly, so left- and right-handed signers and mirrored/unmirrored cameras all work.
- * Handshape (1) is a geometric rule for now; pass `shapeOk` to swap in the trained handshape model later.
- *
- * Imports are type-only so Node can run this file directly (scripts/eval-motion.ts).
+ * This was a stopgap until there was motion data to train on. The recognizer now uses the trained
+ * `motion_letters` ONNX model (ml/train_motion_letters.py) instead; this file is kept only for:
+ *   - the `MotionLetter` type used across the app, and
+ *   - `checkMotionLetter`, still referenced by scripts/eval-motion.ts as a baseline for the old rule.
  */
 
 export type MotionLetter = "J" | "Z";

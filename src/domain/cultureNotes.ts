@@ -43,7 +43,8 @@ export const CULTURE_NOTES: Record<string, CultureNote> = {
     },
     draft: true,
   },
-  "1.4": {
+  // 4.1 Colors (curriculum.md); moved out of Unit 1, so no shipped lesson shows it yet
+  "4.1": {
     title: "Andrew Foster",
     body:
       "Andrew Foster (1925–1987) was a Deaf African American educator. " +

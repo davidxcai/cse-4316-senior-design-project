@@ -194,3 +194,23 @@ Paths to the dataset (`ROOT` in `make_subset.py` / `extract.py` / `organize_vide
 - Vocabulary size: start with ~50-200 signs; full 2.7k is much harder (published baselines roughly 60s% top-1, verify in the paper).
 - Webcam domain gap: hold out our own recordings as a sanity test.
 - Isolated-sign scope must be stated in project goals.
+
+## Movement signs (2026-11-28): numbers 10-15 and J/Z
+
+Lesson 1.2's moving letters (J, Z) and lesson 1.3's movement numbers (10-15) can't use the static handshape
+model. Two additive sequence models now cover the ones we have data for, leaving `sign_gru.onnx` and
+`handshape.onnx` untouched (so their accuracy is unchanged):
+
+- `number_motion.onnx` (labels TEN, ELEVEN, TWELVE, THIRTEEN, FOURTEEN, FIFTEEN, OTHER): ELEVEN = ASL Citizen
+  (30 clips, clean license); TEN = WLASL (3) + signasl (8); TWELVE–FIFTEEN = signasl.org dictionary clips (8–9 each);
+  OTHER = ASL Citizen static digits 0-9. Numbers 10–15 are all covered now.
+- `motion_letters.onnx` (labels J, Z, OTHER), replacing the rule-based `checkMotionLetter`. Data: SignAlphaSet
+  `ASL_dynamic` (10 clips/letter) + WLASL j. OTHER = the 24 static letters.
+
+Both use the sign model's `[T=64, 256]` input (same `preprocess.ts` / `dataset.py` pipeline). Held-out: J/Z
+100%, ~1% static-letter false-accept; ELEVEN 83% (10/12), TEN 100% (2/2, strengthened), static digits rejected at
+95.1%. TWELVE–FIFTEEN are trained but do **not** yet generalize to a new signer (the held-out ASL-Signbank clip
+per class is classified OTHER) — a data-scarcity limit, not a plumbing limit; record our own clips (Phase 8) to fix.
+Caveats: SignAlphaSet is 1-2 signers, WLASL/signasl are scraped (no consent).
+
+**Full handoff (paths, commands, remaining work, gotchas): see `ml/motion-signs.md`.**

@@ -1,0 +1,23 @@
+3097 ASL-HG pseudo-clips, 2356 random-sign clips
+  fold [np.str_('P1'), np.str_('P2')] trained
+  fold [np.str_('P3'), np.str_('P4')] trained
+  fold [np.str_('P5'), np.str_('P6')] trained
+  fold [np.str_('P7'), np.str_('P8')] trained
+  fold [np.str_('P9'), np.str_('P10')] trained
+
+letters A-Z:
+  current default, held-out    accept 0.936 (worst 0.50)  false-accept: classmate 0.0023  random sign 0.0120  |  random sign rejected 0.71
+  tuned T=1.0 mass=0.2 share=0.4 accept 0.957 (worst 0.63)  false-accept: classmate 0.0018  random sign 0.0125  |  random sign rejected 0.70
+    same, held-out             accept 0.936 (worst 0.50)  false-accept: classmate 0.0023  random sign 0.0120  |  random sign rejected 0.71
+
+fist letters:
+  current default, held-out    accept 0.967 (worst 0.80)  false-accept: classmate 0.0067  random sign 0.0395  |  random sign rejected 0.76
+  tuned T=1.0 mass=0.5 share=0.4 accept 0.911 (worst 0.63)  false-accept: classmate 0.0178  random sign 0.0135  |  random sign rejected 0.92
+    same, held-out             accept 0.967 (worst 0.80)  false-accept: classmate 0.0067  random sign 0.0130  |  random sign rejected 0.92
+
+digits 1-9:
+  current default, held-out    accept 1.000 (worst 1.00)  false-accept: classmate 0.0000  random sign 0.0719  |  random sign rejected 0.38
+  tuned T=1.0 mass=0.7 share=0.7 accept 0.927 (worst 0.67)  false-accept: classmate 0.0000  random sign 0.0196  |  random sign rejected 0.83
+    same, held-out             accept 0.979 (worst 0.83)  false-accept: classmate 0.0000  random sign 0.0196  |  random sign rejected 0.83
+
+chosen: {'letters A-Z': (1.0, 0.2, 0.4), 'fist letters': (1.0, 0.5, 0.4), 'digits 1-9': (1.0, 0.7, 0.7)}

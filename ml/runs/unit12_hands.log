@@ -1,0 +1,73 @@
+unit12_hands: groups=['hands'] dim=256 train=1682 val=378 params=579,044 device=mps
+ep   1  train loss 4.624 acc 0.01  |  val loss 4.591 top1 0.011 top5 0.082  (7.9s) *
+ep   2  train loss 4.592 acc 0.01  |  val loss 4.563 top1 0.026 top5 0.124  (7.0s) *
+ep   3  train loss 4.559 acc 0.02  |  val loss 4.519 top1 0.045 top5 0.169  (6.7s) *
+ep   4  train loss 4.505 acc 0.04  |  val loss 4.431 top1 0.071 top5 0.254  (6.5s) *
+ep   5  train loss 4.402 acc 0.07  |  val loss 4.258 top1 0.111 top5 0.294  (6.5s) *
+ep   6  train loss 4.226 acc 0.09  |  val loss 3.990 top1 0.130 top5 0.365  (6.6s) *
+ep   7  train loss 4.018 acc 0.10  |  val loss 3.711 top1 0.148 top5 0.415  (6.6s) *
+ep   8  train loss 3.819 acc 0.13  |  val loss 3.453 top1 0.175 top5 0.563  (7.0s) *
+ep   9  train loss 3.629 acc 0.18  |  val loss 3.203 top1 0.225 top5 0.651  (7.0s) *
+ep  10  train loss 3.466 acc 0.20  |  val loss 3.025 top1 0.257 top5 0.677  (7.0s) *
+ep  11  train loss 3.294 acc 0.26  |  val loss 2.806 top1 0.347 top5 0.722  (8.3s) *
+ep  12  train loss 3.111 acc 0.32  |  val loss 2.554 top1 0.405 top5 0.791  (7.1s) *
+ep  13  train loss 2.909 acc 0.37  |  val loss 2.309 top1 0.447 top5 0.833  (7.1s) *
+ep  14  train loss 2.735 acc 0.42  |  val loss 2.061 top1 0.505 top5 0.862  (7.4s) *
+ep  15  train loss 2.567 acc 0.48  |  val loss 1.778 top1 0.616 top5 0.913  (7.6s) *
+ep  16  train loss 2.445 acc 0.51  |  val loss 1.787 top1 0.558 top5 0.902  (7.5s)
+ep  17  train loss 2.331 acc 0.53  |  val loss 1.627 top1 0.601 top5 0.913  (7.3s)
+ep  18  train loss 2.216 acc 0.59  |  val loss 1.431 top1 0.672 top5 0.921  (8.0s) *
+ep  19  train loss 2.145 acc 0.61  |  val loss 1.420 top1 0.659 top5 0.910  (7.2s)
+ep  20  train loss 2.078 acc 0.63  |  val loss 1.248 top1 0.698 top5 0.926  (6.8s) *
+ep  21  train loss 1.972 acc 0.66  |  val loss 1.215 top1 0.701 top5 0.931  (7.7s) *
+ep  22  train loss 1.907 acc 0.67  |  val loss 1.111 top1 0.738 top5 0.937  (6.8s) *
+ep  23  train loss 1.832 acc 0.70  |  val loss 1.086 top1 0.712 top5 0.958  (6.6s)
+ep  24  train loss 1.775 acc 0.72  |  val loss 1.089 top1 0.722 top5 0.952  (6.7s)
+ep  25  train loss 1.730 acc 0.75  |  val loss 1.145 top1 0.677 top5 0.942  (7.2s)
+ep  26  train loss 1.666 acc 0.76  |  val loss 1.005 top1 0.730 top5 0.952  (7.4s)
+ep  27  train loss 1.620 acc 0.78  |  val loss 1.004 top1 0.698 top5 0.937  (7.4s)
+ep  28  train loss 1.574 acc 0.79  |  val loss 0.921 top1 0.762 top5 0.958  (7.2s) *
+ep  29  train loss 1.520 acc 0.80  |  val loss 0.836 top1 0.778 top5 0.958  (7.7s) *
+ep  30  train loss 1.493 acc 0.82  |  val loss 0.853 top1 0.780 top5 0.952  (7.3s) *
+ep  31  train loss 1.464 acc 0.83  |  val loss 0.816 top1 0.778 top5 0.968  (8.2s)
+ep  32  train loss 1.428 acc 0.84  |  val loss 0.750 top1 0.802 top5 0.979  (6.9s) *
+ep  33  train loss 1.394 acc 0.84  |  val loss 0.774 top1 0.820 top5 0.966  (6.8s) *
+ep  34  train loss 1.350 acc 0.86  |  val loss 0.731 top1 0.802 top5 0.971  (6.9s)
+ep  35  train loss 1.318 acc 0.87  |  val loss 0.703 top1 0.817 top5 0.974  (6.8s)
+ep  36  train loss 1.293 acc 0.88  |  val loss 0.718 top1 0.812 top5 0.971  (6.8s)
+ep  37  train loss 1.267 acc 0.88  |  val loss 0.683 top1 0.807 top5 0.979  (6.8s)
+ep  38  train loss 1.227 acc 0.91  |  val loss 0.701 top1 0.831 top5 0.971  (6.7s) *
+ep  39  train loss 1.223 acc 0.90  |  val loss 0.655 top1 0.839 top5 0.974  (6.6s) *
+ep  40  train loss 1.195 acc 0.90  |  val loss 0.737 top1 0.812 top5 0.968  (6.6s)
+ep  41  train loss 1.172 acc 0.92  |  val loss 0.624 top1 0.852 top5 0.971  (6.7s) *
+ep  42  train loss 1.142 acc 0.93  |  val loss 0.614 top1 0.854 top5 0.979  (6.8s) *
+ep  43  train loss 1.136 acc 0.92  |  val loss 0.667 top1 0.849 top5 0.971  (7.1s)
+ep  44  train loss 1.117 acc 0.93  |  val loss 0.620 top1 0.847 top5 0.979  (7.3s)
+ep  45  train loss 1.096 acc 0.94  |  val loss 0.621 top1 0.852 top5 0.971  (7.3s)
+ep  46  train loss 1.081 acc 0.94  |  val loss 0.638 top1 0.839 top5 0.974  (7.1s)
+ep  47  train loss 1.075 acc 0.95  |  val loss 0.629 top1 0.841 top5 0.974  (7.1s)
+ep  48  train loss 1.064 acc 0.94  |  val loss 0.631 top1 0.847 top5 0.976  (7.0s)
+ep  49  train loss 1.042 acc 0.96  |  val loss 0.615 top1 0.865 top5 0.976  (7.1s) *
+ep  50  train loss 1.026 acc 0.96  |  val loss 0.610 top1 0.889 top5 0.971  (7.5s) *
+ep  51  train loss 1.024 acc 0.96  |  val loss 0.621 top1 0.854 top5 0.979  (7.5s)
+ep  52  train loss 1.014 acc 0.96  |  val loss 0.602 top1 0.852 top5 0.971  (7.3s)
+ep  53  train loss 0.989 acc 0.97  |  val loss 0.578 top1 0.865 top5 0.974  (7.1s)
+ep  54  train loss 0.978 acc 0.98  |  val loss 0.585 top1 0.873 top5 0.981  (7.7s)
+ep  55  train loss 0.980 acc 0.97  |  val loss 0.645 top1 0.836 top5 0.968  (6.7s)
+ep  56  train loss 0.973 acc 0.98  |  val loss 0.579 top1 0.865 top5 0.979  (6.6s)
+ep  57  train loss 0.961 acc 0.98  |  val loss 0.567 top1 0.868 top5 0.976  (6.6s)
+ep  58  train loss 0.958 acc 0.98  |  val loss 0.597 top1 0.854 top5 0.971  (6.5s)
+ep  59  train loss 0.949 acc 0.98  |  val loss 0.563 top1 0.873 top5 0.971  (6.6s)
+ep  60  train loss 0.935 acc 0.99  |  val loss 0.550 top1 0.868 top5 0.976  (6.7s)
+ep  61  train loss 0.933 acc 0.99  |  val loss 0.570 top1 0.849 top5 0.974  (7.4s)
+ep  62  train loss 0.930 acc 0.98  |  val loss 0.575 top1 0.865 top5 0.976  (7.1s)
+ep  63  train loss 0.928 acc 0.99  |  val loss 0.583 top1 0.860 top5 0.976  (7.3s)
+ep  64  train loss 0.919 acc 0.99  |  val loss 0.555 top1 0.870 top5 0.979  (7.6s)
+ep  65  train loss 0.915 acc 0.99  |  val loss 0.594 top1 0.854 top5 0.976  (7.3s)
+ep  66  train loss 0.912 acc 0.99  |  val loss 0.564 top1 0.862 top5 0.979  (7.3s)
+ep  67  train loss 0.909 acc 0.99  |  val loss 0.558 top1 0.865 top5 0.976  (7.3s)
+ep  68  train loss 0.903 acc 0.99  |  val loss 0.572 top1 0.868 top5 0.976  (7.5s)
+ep  69  train loss 0.904 acc 0.99  |  val loss 0.574 top1 0.868 top5 0.979  (7.4s)
+ep  70  train loss 0.895 acc 0.99  |  val loss 0.562 top1 0.870 top5 0.976  (7.0s)
+early stop: no val improvement for 20 epochs
+best val top1 0.889 at epoch 50  -> runs/unit12_hands/best.pt

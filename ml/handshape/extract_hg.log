@@ -1,0 +1,29 @@
+36000 images
+INFO: INFO: INFO: INFO: INFO: INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+Created TensorFlow Lite XNNPACK delegate for CPU.Created TensorFlow Lite XNNPACK delegate for CPU.INFO: INFO: 
+Created TensorFlow Lite XNNPACK delegate for CPU.Created TensorFlow Lite XNNPACK delegate for CPU.
+
+
+Created TensorFlow Lite XNNPACK delegate for CPU.Created TensorFlow Lite XNNPACK delegate for CPU.
+
+2000/36000
+4000/36000
+6000/36000
+8000/36000
+10000/36000
+12000/36000
+14000/36000
+16000/36000
+18000/36000
+20000/36000
+22000/36000
+24000/36000
+26000/36000
+28000/36000
+30000/36000
+32000/36000
+34000/36000
+36000/36000
+kept 35971; no hand: 29 {'0': 9, 'H': 17, 'R': 3}
+wrote /Volumes/Extreme SSD/senior-design-asl/handshape/asl_hg.npz
