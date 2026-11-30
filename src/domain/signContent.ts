@@ -57,19 +57,20 @@ export const itemLabel = (item: Item): string =>
 const MEANINGS: Record<string, string> = {
   // 1.1 Greetings
   HELLO: "hello",
-  NICE: "nice",
-  MEET: "meet",
-  NAME: "name",
-  MY: "my, mine",
-  YOUR: "your, yours",
-  DEAF: "Deaf, deaf",
-  HEARING: "hearing (not deaf)",
-  YES: "yes",
-  NO: "no",
   "THANK-YOU": "thank you",
   PLEASE: "please",
   SORRY: "sorry",
-  // 1.4 Shapes & Colors
+  YES: "yes",
+  NO: "no",
+  // 1.3 Meeting Someone
+  NAME: "name",
+  MY: "my, mine",
+  YOUR: "your, yours",
+  NICE: "nice",
+  MEET: "meet",
+  DEAF: "Deaf, deaf",
+  HEARING: "hearing (not deaf)",
+  // 4.1 Colors, 4.3 Shapes (not shipped yet)
   SAME: "same",
   DIFFERENT: "different",
   CIRCLE: "circle",

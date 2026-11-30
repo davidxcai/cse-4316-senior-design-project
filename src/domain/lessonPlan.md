@@ -7,7 +7,7 @@ layout) or `"watch"` (no camera on the device, or the learner chose Watch after 
   kind `quiz` / `review`: camera Recognize → Sign; watch Recognize only.
 - **Learn** (active learning): one card per item in curriculum order, with the clip next to the camera. The learner
   signs along until `LEARN_REPS` (3) correct signs, which don't have to be in a row. Tries are unlimited and misses
-  aren't recorded. An item with no recognizer (`allowed: null`, e.g. numbers 10–15) is a watch-only card.
+  aren't recorded. An item with no recognizer (`allowed: null`) is a watch-only card.
 - **Watch** lists the items in curriculum order, clips only (the old Learn).
 - **Recognize** has one question per item, in shuffled order. There are 4 choices of the same kind as the item.
   Distractors come from the lesson first, then from the rest of the course (`ALL_ITEMS`), so small lessons still get 4.
@@ -21,8 +21,8 @@ layout) or `"watch"` (no camera on the device, or the learner chose Watch after 
   questions in either mode. That's what lets `remapSession` move a session between modes.
 - **Quiz / review sampling**: up to `QUIZ_RECOGNIZE_CAP` (20) Recognize questions and `QUIZ_SIGN_CAP` (10) Sign
   tasks. They're picked round-robin across `lesson.covers` (each item counts for the first covered lesson that has
-  it), with the lesson order shuffled, and then shuffled again. That way 1.2's 26 letters can't crowd out the other
-  lessons. `allowed` is still built from the **full** recognizable same-kind set of the quiz, not just the sample,
+  it), with the lesson order shuffled, and then shuffled again. That way a big lesson (10 numbers) can't crowd out the
+  other lessons. `allowed` is still built from the **full** recognizable same-kind set of the quiz, not just the sample,
   so rejection behaves the way it was tuned.
 
 `seededRng(seed)` (mulberry32) makes the plan reproducible. The seed is saved with the resume point, so a resumed lesson
@@ -34,6 +34,12 @@ Pure step machine over a plan. `SessionState = { stepIndex, itemIndex, answers }
 - `canNext`: Recognize waits for an answer, a Learn card for `LEARN_REPS` correct signs (watch-only cards don't
   wait), a Sign task for one correct sign. Watch and Culture never block. There is no skip: tries are unlimited, and
   Sign always has the hint.
+  - **Known gap:** the hint shows the clip but doesn't unlock Next, and the Watch button (`LessonCamera`) only
+    appears on a camera **error**. So with a working camera, an item the recognizer keeps rejecting blocks the
+    lesson. Every Unit 1 item is recognizable, so this is about accuracy, not coverage: 1.4 needs 10 numbers × 4
+    accepts (3 Learn + 1 Sign), and the weakest held-out letter is accepted about 50% of the time
+    (`ml/handshape/eval_thresholds.out`). Possible fixes: offer Skip/Watch after N rejections, keep Watch always
+    visible, or lower `LEARN_REPS` for letter lessons.
 - `answerRecognize` keeps only the first answer. `recordLearn` counts correct signs only. `recordSign` and
   `showSignHint` return `newMiss` the first time a task is missed or hinted, so weak_signs gets one miss per task, not
   one per try.
