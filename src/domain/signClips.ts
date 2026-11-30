@@ -6,326 +6,456 @@ export const SIGN_CLIPS: Partial<Record<string, Clip>> = {
   "letter:A": {
     "videoId": "nPp9zm9y5n0",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:B": {
     "videoId": "sTTTB_ViC-0",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:C": {
     "videoId": "gItl8eBcq6w",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:D": {
     "videoId": "cHybA5SVFw4",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:E": {
     "videoId": "AoyRh2tb9oA",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:F": {
     "videoId": "_9cFfaV7MLc",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:G": {
     "videoId": "TxZl9ovOKbA",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:H": {
     "videoId": "r2lXfwwPiLc",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:I": {
     "videoId": "rcWzmDUzsKU",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:J": {
     "videoId": "lnkpFhfIiUU",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:K": {
     "videoId": "UOHXKrdz1SU",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:L": {
     "videoId": "tyMSIfP-rys",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:M": {
     "videoId": "tJHGfFX8f8w",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:N": {
     "videoId": "dXElQMdjp0I",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:O": {
     "videoId": "haTt1woi6xA",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:P": {
     "videoId": "TGHtCs__TaE",
     "start": 0,
-    "end": 6
+    "end": 6,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:Q": {
     "videoId": "__penFwHI0U",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:R": {
     "videoId": "otVDSoGSea8",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:S": {
     "videoId": "ZZkPzu_0jv8",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:T": {
     "videoId": "mnYOS_fa82Q",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:U": {
     "videoId": "0jZfNRXkhp0",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:V": {
     "videoId": "EDH_Vc3M6W8",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:W": {
     "videoId": "TlKU6JLMr7U",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:X": {
     "videoId": "5rICeEzhvds",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:Y": {
     "videoId": "bnOKmOtHDkc",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "letter:Z": {
     "videoId": "QU8Ad6lNdT0",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:1": {
     "videoId": "Qvu8VbELXZs",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:10": {
     "videoId": "adUABV4tNk8",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:11": {
     "videoId": "1w64M9ymc8E",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:12": {
     "videoId": "C4JJdLbW5lw",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:13": {
     "videoId": "Ugtg1TGhnK4",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:14": {
     "videoId": "-4rYJFUUE24",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:15": {
     "videoId": "jYeUUOAb-FM",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:2": {
     "videoId": "nCsBLVwr9CM",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:3": {
     "videoId": "m6O9phK-iVQ",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:4": {
     "videoId": "OdNRh2LNCNw",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:5": {
     "videoId": "vMe3UZImYOA",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:6": {
     "videoId": "_qyAmG0rwxE",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:7": {
     "videoId": "TBFrPfMvf4s",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:8": {
     "videoId": "3eALo7CZ6m8",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "number:9": {
     "videoId": "qpqZy_EWkyU",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:BLACK": {
     "videoId": "WWYH5k5uRQ4",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:BLUE": {
     "videoId": "4m5XELMXdCg",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:CIRCLE": {
     "videoId": "NK6-li6HhH0",
     "start": 0,
-    "end": 6
+    "end": 6,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:DEAF": {
     "videoId": "SGyoW-LEoXM",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:DIFFERENT": {
     "videoId": "68bpIC3d2oU",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:GREEN": {
     "videoId": "29OyUsSL4lQ",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:HEARING": {
     "videoId": "butL_IJgF8I",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:HELLO": {
     "videoId": "3e-ApPGng3g",
     "start": 0,
-    "end": 9
+    "end": 9,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:MEET": {
     "videoId": "UnWOfpS6FHQ",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:MY": {
     "videoId": "za1yoPezCQQ",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:NAME": {
     "videoId": "_EC5gTknGkc",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:NICE": {
     "videoId": "cxWACfosr_0",
     "start": 0,
-    "end": 7
+    "end": 7,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:NO": {
     "videoId": "dcVPPF9FtHc",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:PLEASE": {
     "videoId": "OD-VNnmNtvQ",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:RED": {
     "videoId": "rfRkidzrkQs",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:SAME": {
     "videoId": "SwJ6NBn4CX4",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:SORRY": {
     "videoId": "_MHkMF3t8zc",
     "start": 0,
-    "end": 6
+    "end": 6,
+    "channel": "Start ASL",
+    "channelId": "UCI1HHPBLTdA0TOFwcfQqsIA"
   },
   "sign:SQUARE": {
     "videoId": "sE3m5FQ8xuQ",
     "start": 0,
-    "end": 5
+    "end": 5,
+    "channel": "Signs",
+    "channelId": "UCZy9xs6Tn9vWqN_5l0EEIZA"
   },
   "sign:THANK-YOU": {
     "videoId": "qlWPnATjNx0",
     "start": 0,
-    "end": 7
+    "end": 7,
+    "channel": "Learn How to Sign",
+    "channelId": "UCy15oRYzbP4yeiDDAIxuC9A"
   },
   "sign:TRIANGLE": {
     "videoId": "vLuW3XF3pnY",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "Signs",
+    "channelId": "UCZy9xs6Tn9vWqN_5l0EEIZA"
   },
   "sign:WHITE": {
     "videoId": "Uw1mhtt9K34",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:YELLOW": {
     "videoId": "rUtj9hzbUvM",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:YES": {
     "videoId": "MG9_jIERKKs",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   },
   "sign:YOUR": {
     "videoId": "IfIVeIpB400",
     "start": 0,
-    "end": 4
+    "end": 4,
+    "channel": "ASL Interactive",
+    "channelId": "UCU9J6ekXu_W3KM4VaK2Hpfw"
   }
 };

@@ -1,8 +1,15 @@
 # AppShell
 
-Layout for signed-in routes: daisyUI `drawer drawer-open` (always visible, desktop only) with `<Outlet/>` in `drawer-content` and `<Sidebar/>` in `drawer-side`.
+Signed-in layout: daisyUI `drawer drawer-open`, with the active route in
+`drawer-content` and the existing hover-expand sidebar in `drawer-side`.
 
-The sidebar has no pinned state: it is always a `w-16` rail and overlays to `w-56` only while hovered or keyboard-focused. The `drawer-toggle` checkbox is unused (`drawer-open` keeps it visible).
+`data-theme="signify"` opts signed-in routes into the Signify daisyUI theme.
+Public routes retain their existing theme. Global theme and font wiring lives
+in `src/index.css`; no entry-point, router, provider, or dependency changes are
+required.
 
-## Content area
-`drawer-content` is a `<main>` with `px-48 py-6` (12rem each side) around `<Outlet/>`, so left and right margins are equal. The left 12rem after the `w-16` rail puts the content edge at 16rem, past the `w-56` hover overlay, which never covers content. Pages shouldn't add their own outer padding.
+The sidebar reserves a 4rem rail and overlays to 14rem on hover or keyboard
+focus. The main content's 12rem desktop left gutter leaves room for that overlay
+without moving or covering page content. Content is capped at 64rem with a
+smaller right gutter instead of fixed, oversized padding on both sides.
+Below 768px the gutters reduce; mobile navigation remains out of scope.

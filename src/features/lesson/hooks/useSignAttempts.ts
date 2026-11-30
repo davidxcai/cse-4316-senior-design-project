@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { itemKey } from "../../../domain/signContent";
 import type { AttemptVerdict } from "../../../domain/lessonSession";
 import type { SignCamera } from "../../../hooks/useSignCamera";
-import type { AttemptPhase, AttemptReason, Item } from "../../../recognition";
+import type { AttemptPhase, AttemptReason, AttemptResult, Item } from "../../../recognition";
 
 /** How long a verdict stays on screen before the next attempt starts. */
 const FEEDBACK_MS = 1200;
@@ -26,6 +26,8 @@ export function useSignAttempts({ camera, task, active, onResult }: Args) {
   const key = task ? itemKey(task.item) : null;
   const [phase, setPhase] = useState<AttemptPhase | null>(null);
   const [shown, setShown] = useState<{ key: string; verdict: AttemptVerdict; reason?: AttemptReason } | null>(null);
+  // last raw model read for this item (AttemptResult.detected); stays until the next judged clip or item change
+  const [detected, setDetected] = useState<{ key: string; value: NonNullable<AttemptResult["detected"]> } | null>(null);
   const [round, setRound] = useState(0);
   // latest callback/task live in refs so a new object for the same item never restarts an attempt mid-recording
   const onResultRef = useRef(onResult);
@@ -44,6 +46,7 @@ export function useSignAttempts({ camera, task, active, onResult }: Args) {
       .then((r) => {
         setPhase(null);
         setShown({ key, verdict: r.verdict, reason: r.reason });
+        if (r.detected) setDetected({ key, value: r.detected });
         onResultRef.current(r.verdict);
         timer = setTimeout(() => {
           setShown(null);
@@ -64,5 +67,7 @@ export function useSignAttempts({ camera, task, active, onResult }: Args) {
     phase,
     verdict: shown && shown.key === key ? shown.verdict : null,
     reason: shown && shown.key === key ? shown.reason : undefined,
+    /** the model's own top label for the last judged clip of this item (demo display) */
+    detected: detected && detected.key === key ? detected.value : null,
   };
 }

@@ -21,7 +21,8 @@
  *
  * Writes:
  *   src/domain/signClipCandidates.json  up to 5 candidates per item (channel, title, seconds) for review
- *   src/domain/signClips.ts             the chosen clip per item (first candidate, whole video)
+ *   src/domain/signClips.ts             the chosen clip per item (first candidate, whole video, plus channel/channelId
+ *                                       for the attribution line under the video)
  *
  * Picks in signClips.ts can be hand-edited (videoId/start/end); a rerun keeps existing picks unless --force.
  */
@@ -38,9 +39,9 @@ const INDEX_CACHE = resolve(ROOT, "scripts/.cache/channel-index.json");
 const INDEX_MAX_AGE_MS = 30 * 24 * 3600 * 1000;
 
 type Item = { kind: "sign"; gloss: string } | { kind: "letter"; char: string } | { kind: "number"; value: number };
-type Candidate = { videoId: string; title: string; channel: string; seconds: number };
-type Clip = { videoId: string; start: number; end: number };
-type Upload = { videoId: string; title: string; channel: string };
+type Candidate = { videoId: string; title: string; channel: string; channelId: string; seconds: number };
+type Clip = { videoId: string; start: number; end: number; channel: string; channelId: string };
+type Upload = { videoId: string; title: string; channel: string; channelId: string };
 
 /**
  * Dictionary channels in preference order. `core` pulls the gloss out of a title (lowercased), or null when the title
@@ -129,6 +130,9 @@ async function indexChannels(key: string, refresh: boolean): Promise<Map<string,
     const cached = JSON.parse(readFileSync(INDEX_CACHE, "utf8")) as { fetchedAt: string; byCore: [string, Upload[]][] };
     if (Date.now() - Date.parse(cached.fetchedAt) < INDEX_MAX_AGE_MS) {
       console.log(`channel index: cached ${cached.fetchedAt.slice(0, 10)} (--refresh to refetch)`);
+      // caches written before channelId existed: derive it from the channel's uploads id
+      for (const [, list] of cached.byCore)
+        for (const u of list) u.channelId ??= `UC${CHANNELS.find((c) => c.name === u.channel)?.uploads.slice(2) ?? ""}`;
       return new Map(cached.byCore);
     }
   }
@@ -154,7 +158,9 @@ async function fetchIndex(key: string): Promise<Map<string, Upload[]>> {
         const core = ch.core(it.snippet.title.toLowerCase().replace(/[“”"]/g, "").trim())?.replace(/[?!.]/g, "").trim();
         if (!core) continue;
         const list = byCore.get(core) ?? [];
-        list.push({ videoId: it.snippet.resourceId.videoId, title: it.snippet.title, channel: ch.name });
+        // an uploads playlist id is the channel id with UC → UU
+        const channelId = `UC${ch.uploads.slice(2)}`;
+        list.push({ videoId: it.snippet.resourceId.videoId, title: it.snippet.title, channel: ch.name, channelId });
         byCore.set(core, list);
         n++;
       }
@@ -192,11 +198,9 @@ async function search(item: Item, key: string): Promise<Upload[]> {
     key,
     100,
   );
-  return (s.items as { id: { videoId: string }; snippet: { title: string; channelTitle: string } }[]).map((i) => ({
-    videoId: i.id.videoId,
-    title: i.snippet.title,
-    channel: i.snippet.channelTitle,
-  }));
+  return (s.items as { id: { videoId: string }; snippet: { title: string; channelTitle: string; channelId: string } }[]).map(
+    (i) => ({ videoId: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle, channelId: i.snippet.channelId }),
+  );
 }
 
 function readJson<T>(path: string, fallback: T): T {
@@ -282,7 +286,11 @@ async function main() {
 
   for (const [k] of items) {
     const top = candidates[k]?.[0];
-    if (!picks[k] && top) picks[k] = { videoId: top.videoId, start: 0, end: top.seconds };
+    if (!picks[k] && top)
+      picks[k] = { videoId: top.videoId, start: 0, end: top.seconds, channel: top.channel, channelId: top.channelId };
+    // backfill attribution for older or hand-edited picks whose video is among the candidates
+    const src = picks[k] && candidates[k]?.find((c) => c.videoId === picks[k].videoId);
+    if (src && (!picks[k].channel || !picks[k].channelId)) Object.assign(picks[k], { channel: src.channel, channelId: src.channelId });
   }
 
   writeFileSync(CANDIDATES, JSON.stringify(candidates, null, 2) + "\n");

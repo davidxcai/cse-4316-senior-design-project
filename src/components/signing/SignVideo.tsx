@@ -1,7 +1,7 @@
 import { IconPlayerPlay, IconRepeat } from "@tabler/icons-react";
 import { useHotkeys } from "../../hooks/useHotkeys";
 import { useYouTubeClip } from "../../hooks/useYouTubeClip";
-import type { Clip } from "../../domain/signContent";
+import { channelUrl, type Clip } from "../../domain/signContent";
 
 type Props = {
   clip: Clip | null;
@@ -44,6 +44,15 @@ export default function SignVideo({ clip, hideTitle = false, className = "" }: P
           ½×
         </button>
       </div>
+      {clip && (
+        <p className="text-center text-xs text-base-content/60">
+          This video is provided by{" "}
+          <a href={channelUrl(clip)} target="_blank" rel="noopener noreferrer" className="link">
+            {clip.channel}
+          </a>{" "}
+          via YouTube for educational reference. All rights remain with their respective copyright holders.
+        </p>
+      )}
     </div>
   );
 }

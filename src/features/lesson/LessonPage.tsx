@@ -50,6 +50,7 @@ export default function LessonPage({ lessonId }: { lessonId: string }) {
       onNext={session.next}
       completing={session.completing}
       completeError={session.completeError}
+      onJump={session.demo ? session.jumpTo : undefined}
     >
       <StepContent plan={plan} session={session} />
     </LessonFrame>

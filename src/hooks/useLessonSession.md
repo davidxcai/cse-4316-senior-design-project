@@ -21,3 +21,6 @@
   - A Sign task's first miss (`wrong` or `rejected`) or its hint calls `recordWeakMiss` once in the background and
     invalidates `weakSigns`. Learn misses aren't recorded.
   - status: `not-found` (no lesson), `error` (a query failed), `loading`, `locked` (by useUnit's rules), `ready`.
+- Demo mode (`user.demoMode`, see features/profile/profile.md): `locked` never applies, `canNext` is always true
+  (`moveNext(…, force)`), and `jumpTo(step, item)` moves anywhere (`moveTo`). Opening a lesson writes it to
+  `profiles.skipped_to`. Unlocking everywhere reads `useCompletedSet()` = completions + rows before `skipped_to`.

@@ -1,6 +1,7 @@
 import { IconSettings } from "@tabler/icons-react";
 import SignOutButton from "../auth/SignOutButton";
 import CameraSelect from "./components/CameraSelect";
+import DemoToggle from "./components/DemoToggle";
 import HandSelect from "./components/HandSelect";
 import ProfileHeader from "./components/ProfileHeader";
 import ResetProgress from "./components/ResetProgress";
@@ -17,6 +18,7 @@ export default function ProfilePage() {
         </h2>
         <CameraSelect />
         <HandSelect />
+        <DemoToggle />
         <ResetProgress />
       </section>
       <div>

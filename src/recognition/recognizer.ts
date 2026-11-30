@@ -5,8 +5,8 @@ import type { SequenceModel } from "../lib/signModel";
 import { preprocess } from "../lib/preprocess";
 import { Segmenter } from "../lib/segmenter";
 import type { Frame } from "../types/sign";
-import { confusableIndices } from "./confusables";
-import { decideSign, HANDSHAPE_DECISION_DEFAULTS, MOTION_DECISION_DEFAULTS, NEXT_DECISION_DEFAULTS, type SignCandidate } from "./decide";
+import { confusableIndices, confusableLabels } from "./confusables";
+import { decideSign, topLabel, HANDSHAPE_DECISION_DEFAULTS, MOTION_DECISION_DEFAULTS, NEXT_DECISION_DEFAULTS, type SignCandidate } from "./decide";
 import {
   RecognizerError,
   type AttemptOptions,
@@ -335,7 +335,8 @@ export class Recognizer {
       if (idx < 0) throw new Error("attempt(): the loaded next model has no NEXT label");
       const expected: SignCandidate = { item: expect, indices: [idx] };
       const allowed: SignCandidate[] = (req.allowed ?? []).filter(isNext).map((item) => ({ item, indices: [idx] }));
-      return decideSign(await next.logits(input), expected, allowed, NEXT_DECISION_DEFAULTS);
+      const logits = await next.logits(input);
+      return { ...decideSign(logits, expected, allowed, NEXT_DECISION_DEFAULTS), detected: topLabel(logits, next.labels) };
     }
 
     // J, Z: trained motion classifier (the OTHER class holds the reject mass, so a static letter is rejected)
@@ -347,7 +348,8 @@ export class Recognizer {
         const l = motionLetterOf(item);
         return l === undefined ? [] : [motionLetters.labels.indexOf(l)];
       });
-      return decideSign(await motionLetters.logits(input), expected, allowed, MOTION_DECISION_DEFAULTS);
+      const logits = await motionLetters.logits(input);
+      return { ...decideSign(logits, expected, allowed, MOTION_DECISION_DEFAULTS), detected: topLabel(logits, motionLetters.labels) };
     }
 
     // numbers 10-15: trained movement-number classifier (static digits are the reject "OTHER" class)
@@ -359,7 +361,8 @@ export class Recognizer {
         const l = numberMotionLabelOf(item);
         return l === undefined ? [] : [numberMotion.labels.indexOf(l)];
       });
-      return decideSign(await numberMotion.logits(input), expected, allowed, MOTION_DECISION_DEFAULTS);
+      const logits = await numberMotion.logits(input);
+      return { ...decideSign(logits, expected, allowed, MOTION_DECISION_DEFAULTS), detected: topLabel(logits, numberMotion.labels) };
     }
 
     // other letters and digits 0-9: static handshape, judged against the allowed letters/digits only
@@ -367,20 +370,31 @@ export class Recognizer {
       const raw = await handshape.clipLogProbs(frames, aspect);
       if (!raw) return rejected("no-hand");
       const isLetter = (l: string) => /[A-Z]/.test(l);
-      const logp = expect.kind === "letter" ? raw.map((v, i) => (isLetter(handshape.labels[i]) ? v : -Infinity)) : raw;
+      // Letters are graded with digit classes removed (so a same-shaped digit can't soak up the mass) — except the
+      // expected letter's own confusables (V/2, W/6, F/9), which stay so a letter signed as its look-alike digit
+      // still counts. Digits keep the full distribution, as before; their look-alike letters (2/V, 6/W, 9/F) join
+      // the expected candidate below rather than being masked.
+      const expectLabel = handshapeLabelOf(expect);
+      const confusable = new Set(expectLabel ? confusableLabels(expectLabel) : []);
+      const logp =
+        expect.kind === "letter"
+          ? raw.map((v, i) => (isLetter(handshape.labels[i]) || confusable.has(handshape.labels[i]) ? v : -Infinity))
+          : raw;
       const { expected, allowed } = candidates((item) => {
         const l = handshapeLabelOf(item);
         if (l === undefined) return [];
-        if (item === expect && expect.kind === "letter") return confusableIndices(expect.char, handshape.labels);
+        if (item === expect) return confusableIndices(l, handshape.labels);
         return [handshape.labels.indexOf(l)];
       });
-      return decideSign(logp, expected, allowed, HANDSHAPE_DECISION_DEFAULTS[expect.kind]);
+      // detected: over every letter and digit (raw, unmasked), so a letter signed as its look-alike digit shows up
+      return { ...decideSign(logp, expected, allowed, HANDSHAPE_DECISION_DEFAULTS[expect.kind]), detected: topLabel(raw, handshape.labels) };
     }
 
     // signs
     const input = preprocess(frames);
     if (!input) return rejected("no-hand");
     const { expected, allowed } = candidates((item) => (item.kind === "sign" ? labelsFor(item.gloss).map((l) => sign.labels.indexOf(l)) : []));
-    return decideSign(await sign.logits(input), expected, allowed);
+    const logits = await sign.logits(input);
+    return { ...decideSign(logits, expected, allowed), detected: topLabel(logits, sign.labels) };
   }
 }

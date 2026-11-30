@@ -6,6 +6,7 @@ import { signInfo } from "../../../domain/signContent";
 import { useSignCamera } from "../../../hooks/useSignCamera";
 import { useNextDetection } from "../hooks/useNextDetection";
 import { useSignAttempts } from "../hooks/useSignAttempts";
+import DetectedLabel from "./DetectedLabel";
 import LessonCamera from "./LessonCamera";
 
 type Props = {
@@ -16,6 +17,8 @@ type Props = {
   onResult: (verdict: AttemptVerdict) => void;
   onHint: () => void;
   onWatch: () => void;
+  /** demo unit: show the model's raw read under the camera */
+  showDetected?: boolean;
 };
 
 /**
@@ -26,11 +29,11 @@ type Props = {
  * Once the sign is correct and Next is unlocked, the camera switches to the NEXT command detector: the learner can
  * sign NEXT to continue instead of clicking the button. NEXT is never judged before the word is done.
  */
-export default function SignStep({ task, record, canNext, onNext, onResult, onHint, onWatch }: Props) {
+export default function SignStep({ task, record, canNext, onNext, onResult, onHint, onWatch, showDetected = false }: Props) {
   const camera = useSignCamera();
   const done = record?.correct === true;
   const showClip = done || record?.hinted === true;
-  const { phase, verdict, reason } = useSignAttempts({ camera, task, active: !done, onResult });
+  const { phase, verdict, reason, detected } = useSignAttempts({ camera, task, active: !done, onResult });
   const awaitingNext = done && canNext;
   const { phase: nextPhase } = useNextDetection({ camera, enabled: awaitingNext, onNext });
   const info = signInfo(task.item);
@@ -38,7 +41,10 @@ export default function SignStep({ task, record, canNext, onNext, onResult, onHi
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className={`grid w-full items-start gap-4 ${showClip ? "md:grid-cols-[2fr_1fr]" : "max-w-2xl"}`}>
-        <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict ?? (done ? "correct" : null)} reason={reason} onWatch={onWatch} />
+        <div className="flex flex-col gap-2">
+          <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict ?? (done ? "correct" : null)} reason={reason} onWatch={onWatch} />
+          {showDetected && <DetectedLabel detected={detected} />}
+        </div>
         {showClip && <SignVideo clip={info.clip} />}
       </div>
       <h2 className="text-3xl font-bold">{info.label}</h2>

@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { lessonProgressKeys } from "../../../api/lessonProgress";
+import { profileKeys } from "../../../api/profiles";
 import { completionKeys, resetProgress } from "../../../api/progress";
 import { weakSignKeys } from "../../../api/weakSigns";
 
@@ -16,6 +17,8 @@ export function useResetProgress() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: completionKeys.all }),
         queryClient.invalidateQueries({ queryKey: weakSignKeys.all }),
+        // reset_progress() also clears the demo-mode skip point (profiles.skipped_to)
+        queryClient.invalidateQueries({ queryKey: profileKeys.all }),
       ]);
     },
   });

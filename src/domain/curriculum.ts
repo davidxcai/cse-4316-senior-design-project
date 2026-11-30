@@ -31,6 +31,8 @@ export type Unit = {
   description: string;
   minutes: number;
   optional: boolean;
+  /** the demo-mode-only look-alikes unit (DEMO_UNIT); not part of the course order */
+  demo: boolean;
   /** lessons in order, then the unit quiz, then the review checkpoint if the unit has one */
   lessons: Lesson[];
 };
@@ -78,9 +80,34 @@ const LESSON_SPECS: Record<number, LessonSpec[]> = {
     { n: 3, title: "Meeting Someone", items: signs("NAME", "MY", "YOUR", "NICE", "MEET", "DEAF", "HEARING") },
     { n: 4, title: "Numbers 1–10", items: numbers(1, 10) },
   ],
+  // Demo unit (DEMO_UNIT_ID): only handshapes that look alike, to show the recognizer's edge cases. Groups follow
+  // the handshape model's confusions (src/recognition/confusables.ts: M/N, R/U graded as one family; M→E, N→T
+  // one-way) plus the classic ASL look-alikes (fist letters, I/J and D/Z by motion, letters that share a digit's shape).
+  99: [
+    { n: 1, title: "M · N · S", items: letters("MNS") },
+    { n: 2, title: "A · E · S · T", items: letters("AEST") },
+    { n: 3, title: "R · U · V · K", items: letters("RUVK") },
+    { n: 4, title: "I · J · D · Z", items: letters("IJDZ") },
+    { n: 5, title: "6 · 7 · 8 · 9", items: numbers(6, 9) },
+    {
+      n: 6,
+      title: "V/2 · W/6 · F/9",
+      items: [
+        { kind: "letter", char: "V" },
+        { kind: "number", value: 2 },
+        { kind: "letter", char: "W" },
+        { kind: "number", value: 6 },
+        { kind: "letter", char: "F" },
+        { kind: "number", value: 9 },
+      ],
+    },
+  ],
 };
 
-type UnitSpec = { id: number; title: string; description: string; optional?: boolean };
+/** Id of the demo-mode-only unit. Fits the lesson_id format check ('99.1', '99.quiz'), so completions save as usual. */
+export const DEMO_UNIT_ID = 99;
+
+type UnitSpec = { id: number; title: string; description: string; optional?: boolean; demo?: boolean };
 
 const UNIT_SPECS: UnitSpec[] = [
   { id: 1, title: "Introducing Oneself", description: "Greetings, letters A–E, meeting someone, numbers 1–10" },
@@ -132,21 +159,32 @@ function buildUnit(spec: UnitSpec): Unit {
     description: spec.description,
     minutes: MINUTES_PER_LESSON * rows.length,
     optional: spec.optional ?? false,
+    demo: spec.demo ?? false,
     lessons: rows,
   };
 }
 
+/** The course, in order. Excludes DEMO_UNIT. */
 export const UNITS: readonly Unit[] = UNIT_SPECS.map(buildUnit);
 
-const LESSONS_BY_ID = new Map(UNITS.flatMap((u) => u.lessons).map((l) => [l.id, l]));
+/** Look-alike letters and numbers. Shown only in demo mode (unitProgress); outside it, its lessons are locked. */
+export const DEMO_UNIT: Unit = buildUnit({
+  id: DEMO_UNIT_ID,
+  title: "Look-alikes",
+  description: "M/N/S, fist letters, R/U/V/K, I/J/D/Z, 6–9, letter vs number",
+  demo: true,
+});
+
+const LESSONS_BY_ID = new Map([...UNITS, DEMO_UNIT].flatMap((u) => u.lessons).map((l) => [l.id, l]));
 
 export function findLesson(id: string): Lesson | undefined {
   return LESSONS_BY_ID.get(id);
 }
 
+/** Includes DEMO_UNIT; callers decide whether it is visible (demo mode). */
 export function findUnit(id: number): Unit | undefined {
-  return UNITS.find((u) => u.id === id);
+  return id === DEMO_UNIT_ID ? DEMO_UNIT : UNITS.find((u) => u.id === id);
 }
 
-/** Every distinct item in the course, in curriculum order. Distractor pool for Recognize questions. */
+/** Every distinct item in the course (not DEMO_UNIT), in curriculum order. Distractor pool for Recognize questions. */
 export const ALL_ITEMS: readonly Item[] = mergeItems(UNITS.flatMap((u) => u.lessons));

@@ -11,7 +11,15 @@ import { profileKeys, profileQueryOptions, type DominantHand } from "../api/prof
 
 export type { SignUpInput };
 
-export type AuthUser = { id: string; email: string; name: string; dominantHand: DominantHand };
+export type AuthUser = {
+  id: string;
+  email: string;
+  name: string;
+  dominantHand: DominantHand;
+  /** see api/profiles.ts Profile */
+  demoMode: boolean;
+  skippedTo: string | null;
+};
 
 export type AuthState = {
   user: AuthUser | null;
@@ -75,6 +83,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email: sessionUser.email,
         name: p?.name ?? emailPrefix(sessionUser.email),
         dominantHand: p?.dominantHand ?? "right",
+        demoMode: p?.demoMode ?? false,
+        skippedTo: p?.skippedTo ?? null,
       },
     };
   }, [sessionUser, profile.isPending, profile.data]);

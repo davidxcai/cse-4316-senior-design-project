@@ -6,6 +6,7 @@ import { signInfo } from "../../../domain/signContent";
 import { useSignCamera } from "../../../hooks/useSignCamera";
 import { useNextDetection } from "../hooks/useNextDetection";
 import { useSignAttempts } from "../hooks/useSignAttempts";
+import DetectedLabel from "./DetectedLabel";
 import LessonCamera from "./LessonCamera";
 import SignCaption from "./SignCaption";
 
@@ -17,6 +18,8 @@ type Props = {
   onNext: () => void;
   onResult: (verdict: AttemptVerdict) => void;
   onWatch: () => void;
+  /** demo unit: show the model's raw read under the camera */
+  showDetected?: boolean;
 };
 
 /**
@@ -27,12 +30,12 @@ type Props = {
  * Once the card reaches LEARN_REPS and Next unlocks, the camera switches to the NEXT command detector: the learner
  * can sign NEXT to continue instead of clicking the button. NEXT is never judged before the word is learned.
  */
-export default function LearnStep({ task, reps, canNext, onNext, onResult, onWatch }: Props) {
+export default function LearnStep({ task, reps, canNext, onNext, onResult, onWatch, showDetected = false }: Props) {
   const camera = useSignCamera();
   const { item, allowed } = task;
   const watchOnly = allowed === null;
-  const awaitingNext = !watchOnly && canNext;
-  const { phase, verdict, reason } = useSignAttempts({
+  const awaitingNext = !watchOnly && canNext && reps >= LEARN_REPS;
+  const { phase, verdict, reason, detected } = useSignAttempts({
     camera,
     task: allowed ? { item, allowed } : null,
     active: !awaitingNext,
@@ -44,8 +47,9 @@ export default function LearnStep({ task, reps, canNext, onNext, onResult, onWat
     <div className="flex w-full flex-col items-center gap-4">
       <div className={`grid w-full items-start gap-4 ${watchOnly ? "max-w-2xl" : "md:grid-cols-2"}`}>
         <SignVideo clip={signInfo(item).clip} className="w-full" />
-        <div className={watchOnly ? "hidden" : ""}>
+        <div className={watchOnly ? "hidden" : "flex flex-col gap-2"}>
           <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict} reason={reason} onWatch={onWatch} />
+          {showDetected && <DetectedLabel detected={detected} />}
         </div>
       </div>
       <SignCaption item={item} />

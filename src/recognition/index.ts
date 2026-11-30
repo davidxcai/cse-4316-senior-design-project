@@ -10,6 +10,7 @@
  */
 export { RecognizerProvider, useRecognizer } from "./context";
 export { isRecognizable, nextItem } from "./vocab";
+export { confusableLabels } from "./confusables";
 export { RecognizerError } from "./types";
 export type {
   AttemptOptions,

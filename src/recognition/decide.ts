@@ -72,6 +72,19 @@ export interface SignCandidate {
   indices: number[];
 }
 
+/**
+ * The model's own top class over its whole vocabulary (temperature 1), ignoring the allowed set and confusable
+ * families. Debug/demo display only (AttemptResult.detected); never grade on it.
+ */
+export function topLabel(logits: ArrayLike<number>, labels: readonly string[]): { label: string; confidence: number } {
+  const z = Array.from(logits);
+  const max = Math.max(...z);
+  const e = z.map((v) => Math.exp(v - max));
+  const total = e.reduce((a, b) => a + b, 0);
+  const top = e.indexOf(Math.max(...e));
+  return { label: labels[top] ?? "?", confidence: total > 0 ? e[top] / total : 0 };
+}
+
 export function decideSign(
   logits: ArrayLike<number>,
   expected: SignCandidate,

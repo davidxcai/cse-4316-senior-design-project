@@ -57,6 +57,12 @@ export interface AttemptResult {
   /** 0..1, how sure the recognizer is of `predicted` (or of `expected` for J/Z). Not calibrated yet; don't gate mastery on it. */
   confidence: number;
   reason?: AttemptReason;
+  /**
+   * What the model itself saw: its top raw label over its whole vocabulary ('N', '2', 'OTHER', 'HELLO'), with that
+   * label's probability. Ignores `allowed` and the confusable families, so it can differ from `predicted` (an M graded
+   * correct may show N). Set whenever a clip was judged, also on rejections; absent for no-hand. Display only.
+   */
+  detected?: { label: string; confidence: number };
 }
 
 export type RecognizerErrorCode = "not-found" | "not-allowed" | "in-use" | "model-load";

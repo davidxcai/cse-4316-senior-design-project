@@ -4,11 +4,13 @@ import {
   IconId,
   IconRun,
   IconBook2,
+  IconFlask,
   IconUsers,
   type Icon,
 } from "@tabler/icons-react";
 
-type UnitStyle = { icon: Icon; tile: string; bar: string };
+/** `tag`: tile/heading text in place of the unit number (the demo unit). */
+type UnitStyle = { icon: Icon; tile: string; bar: string; tag?: string };
 
 // Full class strings so Tailwind can see them. daisyUI theme colors only.
 export const UNIT_STYLES: Record<number, UnitStyle> = {
@@ -18,6 +20,7 @@ export const UNIT_STYLES: Record<number, UnitStyle> = {
   4: { icon: IconUsers, tile: "bg-info text-info-content", bar: "progress-info" },
   5: { icon: IconRun, tile: "bg-success text-success-content", bar: "progress-success" },
   6: { icon: IconBook2, tile: "bg-warning text-warning-content", bar: "progress-warning" },
+  99: { icon: IconFlask, tile: "bg-neutral text-neutral-content", bar: "progress-neutral", tag: "DEMO" },
 };
 
 export const FALLBACK_UNIT_STYLE: UnitStyle = UNIT_STYLES[1];

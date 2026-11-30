@@ -1,9 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { lessonProgressQueryOptions } from "../api/lessonProgress";
+import { profileKeys, updateProfile } from "../api/profiles";
 import { completeLesson, completionKeys, type Completion } from "../api/progress";
 import { recordWeakMiss, weakSignKeys } from "../api/weakSigns";
-import { findLesson } from "../domain/curriculum";
+import { DEMO_UNIT_ID, findLesson } from "../domain/curriculum";
 import { buildLessonPlan, newSeed, seededRng, type LessonMode, type LessonPlan } from "../domain/lessonPlan";
 import * as S from "../domain/lessonSession";
 import { lessonRowStatuses, unitProgress } from "../domain/progress";
@@ -11,7 +12,7 @@ import { streakSummary } from "../domain/streak";
 import type { Item } from "../recognition";
 import { useAuth } from "./useAuth";
 import { useCameraAvailable } from "./useCameraAvailable";
-import { useCompletions } from "./useCompletions";
+import { useCompletedSet } from "./useCompletedSet";
 import { useProgressWriter } from "./useProgressWriter";
 
 export type LessonCompleted = { signs: number; correct: number; total: number; streak: number };
@@ -44,7 +45,8 @@ export function useLessonSession(lessonId: string) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const lesson = findLesson(lessonId);
-  const completions = useCompletions();
+  const completions = useCompletedSet();
+  const demo = completions.demo;
   const saved = useQuery({ ...lessonProgressQueryOptions(user?.id ?? "", lessonId), enabled: !!user && !!lesson });
   const writer = useProgressWriter(lessonId);
   const cameraAvailable = useCameraAvailable();
@@ -112,10 +114,19 @@ export function useLessonSession(lessonId: string) {
   const next = useCallback(() => {
     const cur = ref.current;
     if (!cur || completed) return;
-    const { state, finished } = S.moveNext(cur.plan, cur.state);
+    const { state, finished } = S.moveNext(cur.plan, cur.state, demo);
     if (finished) void complete();
     else commit(state);
-  }, [commit, complete, completed]);
+  }, [commit, complete, completed, demo]);
+
+  /** Demo mode only: jump to any step/item. */
+  const jumpTo = useCallback(
+    (stepIndex: number, itemIndex: number) => {
+      const cur = ref.current;
+      if (cur && demo && !completed) commit(S.moveTo(cur.plan, cur.state, stepIndex, itemIndex));
+    },
+    [commit, completed, demo],
+  );
 
   const prev = useCallback(() => {
     const cur = ref.current;
@@ -188,18 +199,30 @@ export function useLessonSession(lessonId: string) {
   }, [cameraAvailable, lessonId, writer]);
 
   const locked = useMemo(() => {
-    if (!lesson || !completions.data) return false;
-    const done = new Set(completions.data.map((c) => c.lessonId));
-    const unit = unitProgress(done).find((u) => u.unit.id === lesson.unitId);
+    const done = completions.completed;
+    if (!lesson || !done) return false;
+    const unit = unitProgress(done, { demo }).find((u) => u.unit.id === lesson.unitId);
     if (!unit) return true;
-    return lessonRowStatuses(unit, done)[unit.unit.lessons.findIndex((l) => l.id === lesson.id)] === "locked";
-  }, [completions.data, lesson]);
+    return lessonRowStatuses(unit, done, { demo })[unit.unit.lessons.findIndex((l) => l.id === lesson.id)] === "locked";
+  }, [completions.completed, demo, lesson]);
+
+  // Demo mode: remember the last lesson opened, so turning demo mode off locks the account here (rows before it
+  // count as done). Fire-and-forget; a failed write just leaves the previous skip point.
+  const userId = user?.id;
+  const skippedTo = user?.skippedTo;
+  useEffect(() => {
+    // The demo unit isn't in the course order, so opening it must not move the skip point.
+    if (!userId || !demo || !lesson || lesson.unitId === DEMO_UNIT_ID || skippedTo === lessonId) return;
+    updateProfile(userId, { skippedTo: lessonId })
+      .then(() => queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }))
+      .catch((e: unknown) => console.warn("skipped_to update failed", e));
+  }, [demo, lesson, lessonId, queryClient, skippedTo, userId]);
 
   const status: LessonSessionStatus = !lesson
     ? "not-found"
     : completions.error || saved.error
       ? "error"
-      : !completions.data || !live
+      : !completions.completed || !live
         ? "loading"
         : locked && !completed
           ? "locked"
@@ -216,9 +239,12 @@ export function useLessonSession(lessonId: string) {
     stepCount: plan?.steps.length ?? 0,
     itemCount: plan ? S.currentItemCount(plan, state) : 0,
     canPrev: !!plan && !completed && S.canPrev(plan, state),
-    canNext: !!plan && !completed && !completing && S.canNext(plan, state),
+    canNext: !!plan && !completed && !completing && (demo || S.canNext(plan, state)),
     prev,
     next,
+    /** demo mode: the frame lets the user jump to any step/item with `jumpTo` */
+    demo,
+    jumpTo,
     answerRecognize,
     recognizeAnswer: S.recognizeAnswerOf(state),
     recordLearn,

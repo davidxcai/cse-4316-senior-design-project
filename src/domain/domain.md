@@ -13,6 +13,13 @@ modeled).
 `REVIEWS` is empty. Units 2–10 aren't ported yet. The `units-2-6` branch still follows the old 6-unit plan, so the
 Unit 2–6 notes below describe that branch.
 
+**Demo unit (2026-11-30):** `DEMO_UNIT` (id 99, "Look-alikes") holds only look-alike letters and numbers, to show
+the recognizer's edge cases: 99.1 M·N·S, 99.2 A·E·S·T, 99.3 R·U·V·K, 99.4 I·J·D·Z, 99.5 6–9, 99.6 V/2·W/6·F/9, and
+`99.quiz`. It is not in `UNITS`, so it is outside the course order (`withSkipped`, `ALL_ITEMS`, unlocking).
+`unitProgress` appends it only in demo mode; otherwise its unit page is not found and its lessons are locked. Opening
+it doesn't move `skipped_to`, and `resumeTarget` skips it. Home always shows it (last) in demo mode. Its completions
+are real `lesson_completions` rows (ids fit the format check), so they count toward the streak like any lesson.
+
 **Id reuse (2026-11-29):** the Unit 1 rework reused ids 1.2–1.4 for new content (1.2 was Alphabet, 1.3 Numbers,
 1.4 Shapes & Colors). This broke the rule below once, before launch. Migration
 `20261129120000_clear_old_unit1_progress.sql` deletes all Unit 1 completions and resume points (and weak signs for

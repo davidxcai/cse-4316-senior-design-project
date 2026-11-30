@@ -20,6 +20,8 @@ type Props = {
   /** saving the completion after the last item */
   completing: boolean;
   completeError: Error | null;
+  /** demo mode: steps and items become jump targets */
+  onJump?: (stepIndex: number, itemIndex: number) => void;
   children: ReactNode;
 };
 
@@ -27,7 +29,7 @@ type Props = {
  * Focus-mode chrome: exit, title, step indicator, n/m progress, prev/next [S.1–S.4].
  * ← / → keys mirror the buttons; → gets focus when it unlocks so Enter continues.
  */
-export default function LessonFrame({ lesson, steps, stepIndex, itemIndex, itemCount, canPrev, canNext, onPrev, onNext, completing, completeError, children }: Props) {
+export default function LessonFrame({ lesson, steps, stepIndex, itemIndex, itemCount, canPrev, canNext, onPrev, onNext, completing, completeError, onJump, children }: Props) {
   const nextEnabled = canNext && !completing;
   const nextRef = useRef<HTMLButtonElement>(null);
   const wasEnabled = useRef(nextEnabled);
@@ -53,8 +55,24 @@ export default function LessonFrame({ lesson, steps, stepIndex, itemIndex, itemC
             <h1 className="truncate text-lg font-semibold">{lesson.title}</h1>
           </div>
         </div>
-        <StepIndicator steps={steps} current={stepIndex} />
-        <ProgressBar value={Math.min(itemIndex + 1, itemCount)} max={itemCount} showCount />
+        <StepIndicator steps={steps} current={stepIndex} onSelect={onJump && ((i) => onJump(i, 0))} />
+        {onJump ? (
+          <div className="flex flex-wrap justify-center gap-1">
+            {Array.from({ length: itemCount }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`btn btn-xs btn-square ${i === itemIndex ? "btn-primary" : "btn-ghost"}`}
+                aria-current={i === itemIndex ? "true" : undefined}
+                onClick={() => onJump(stepIndex, i)}
+              >
+                {i + 1}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <ProgressBar value={Math.min(itemIndex + 1, itemCount)} max={itemCount} showCount />
+        )}
       </header>
       <div className="flex flex-1 flex-col items-center justify-center py-4">{children}</div>
       {completeError && (
@@ -63,7 +81,7 @@ export default function LessonFrame({ lesson, steps, stepIndex, itemIndex, itemC
           <span>Couldn't save</span>
         </div>
       )}
-      <footer className="sticky bottom-0 z-10 flex justify-between bg-base-100 py-3">
+      <footer className="sticky bottom-0 z-10 flex justify-between py-3">
         <button type="button" className="btn btn-ghost btn-square" onClick={onPrev} disabled={!canPrev} aria-label="Previous" aria-keyshortcuts="ArrowLeft">
           <IconArrowLeft size={22} />
         </button>

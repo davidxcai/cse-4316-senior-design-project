@@ -119,12 +119,22 @@ export function canNext(plan: LessonPlan, s: SessionState): boolean {
 export const isLastPosition = (plan: LessonPlan, s: SessionState): boolean =>
   s.stepIndex === plan.steps.length - 1 && s.itemIndex === currentItemCount(plan, s) - 1;
 
-/** `finished` = next() was pressed on the last item of the last step; the caller completes the lesson. */
-export function moveNext(plan: LessonPlan, s: SessionState): { state: SessionState; finished: boolean } {
-  if (!canNext(plan, s)) return { state: s, finished: false };
+/**
+ * `finished` = next() was pressed on the last item of the last step; the caller completes the lesson.
+ * `force` (demo mode) skips the canNext gate.
+ */
+export function moveNext(plan: LessonPlan, s: SessionState, force = false): { state: SessionState; finished: boolean } {
+  if (!force && !canNext(plan, s)) return { state: s, finished: false };
   if (isLastPosition(plan, s)) return { state: s, finished: true };
   if (s.itemIndex < currentItemCount(plan, s) - 1) return { state: { ...s, itemIndex: s.itemIndex + 1 }, finished: false };
   return { state: { ...s, stepIndex: s.stepIndex + 1, itemIndex: 0 }, finished: false };
+}
+
+/** Demo mode: jump straight to any position in the plan. A position that doesn't exist leaves the state as is. */
+export function moveTo(plan: LessonPlan, s: SessionState, stepIndex: number, itemIndex: number): SessionState {
+  const step = plan.steps[stepIndex];
+  if (!step || !Number.isInteger(itemIndex) || itemIndex < 0 || itemIndex >= stepItemCount(step)) return s;
+  return { ...s, stepIndex, itemIndex };
 }
 
 export function movePrev(plan: LessonPlan, s: SessionState): SessionState {

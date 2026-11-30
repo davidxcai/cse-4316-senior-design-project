@@ -3,19 +3,25 @@ import { supabase } from "./supabase";
 
 export type DominantHand = "left" | "right";
 
-export type Profile = { id: string; name: string; dominantHand: DominantHand };
+/**
+ * `demoMode`: every unit/lesson/step is open. `skippedTo`: last lesson opened in demo mode; lessons before it count as
+ * done (domain/progress.ts withSkipped), which is what "locks" the account when demo mode is turned off.
+ */
+export type Profile = { id: string; name: string; dominantHand: DominantHand; demoMode: boolean; skippedTo: string | null };
 
-export type ProfileUpdate = Partial<Pick<Profile, "name" | "dominantHand">>;
+export type ProfileUpdate = Partial<Pick<Profile, "name" | "dominantHand" | "demoMode" | "skippedTo">>;
 
-type ProfileRow = { id: string; name: string; dominant_hand: string };
+type ProfileRow = { id: string; name: string; dominant_hand: string; demo_mode: boolean; skipped_to: string | null };
 
-const COLUMNS = "id, name, dominant_hand";
+const COLUMNS = "id, name, dominant_hand, demo_mode, skipped_to";
 
 function toProfile(row: ProfileRow): Profile {
   return {
     id: row.id,
     name: row.name,
     dominantHand: row.dominant_hand === "left" ? "left" : "right",
+    demoMode: row.demo_mode === true,
+    skippedTo: row.skipped_to ?? null,
   };
 }
 
@@ -30,11 +36,13 @@ export async function fetchProfile(userId: string): Promise<Profile | null> {
   return data ? toProfile(data) : null;
 }
 
-/** Only name and dominant_hand are writable (column grants in the migration). */
+/** Only name, dominant_hand, demo_mode and skipped_to are writable (column grants in the migrations). */
 export async function updateProfile(userId: string, patch: ProfileUpdate): Promise<Profile> {
   const row: Partial<Omit<ProfileRow, "id">> = {};
   if (patch.name !== undefined) row.name = patch.name.trim();
   if (patch.dominantHand !== undefined) row.dominant_hand = patch.dominantHand;
+  if (patch.demoMode !== undefined) row.demo_mode = patch.demoMode;
+  if (patch.skippedTo !== undefined) row.skipped_to = patch.skippedTo;
 
   const { data, error } = await supabase
     .from("profiles")

@@ -5,8 +5,14 @@
 import type { Item } from "../recognition";
 import { SIGN_CLIPS } from "./signClips";
 
-/** A fluent-signer reference clip: a YouTube video id and the [start, end) seconds that show the sign. */
-export type Clip = { videoId: string; start: number; end: number };
+/**
+ * A fluent-signer reference clip: a YouTube video id, the [start, end) seconds that show the sign, and the uploading
+ * channel (name + channel id, "UC…") for the attribution line under the video.
+ */
+export type Clip = { videoId: string; start: number; end: number; channel: string; channelId: string };
+
+/** Link to the clip's YouTube channel, for attribution. */
+export const channelUrl = (clip: Clip): string => `https://www.youtube.com/channel/${clip.channelId}`;
 
 export type SignInfo = {
   /** 'HELLO' | 'A' | '7' */

@@ -1,3 +1,4 @@
+import { DEMO_UNIT_ID } from "../../../domain/curriculum";
 import type { LessonPlan } from "../../../domain/lessonPlan";
 import { itemKey } from "../../../domain/signContent";
 import type { useLessonSession } from "../../../hooks/useLessonSession";
@@ -16,6 +17,8 @@ type Props = { plan: LessonPlan; session: ReturnType<typeof useLessonSession> };
 export default function StepContent({ plan, session }: Props) {
   const step = plan.steps[session.stepIndex];
   if (!step) return null;
+  // the demo unit shows what the model actually read under the camera
+  const showDetected = plan.lesson.unitId === DEMO_UNIT_ID;
 
   switch (step.kind) {
     case "learn": {
@@ -28,6 +31,7 @@ export default function StepContent({ plan, session }: Props) {
           onNext={session.next}
           onResult={session.recordLearn}
           onWatch={session.switchToWatch}
+          showDetected={showDetected}
         />
       ) : null;
     }
@@ -57,6 +61,7 @@ export default function StepContent({ plan, session }: Props) {
           onResult={session.recordSign}
           onHint={session.showSignHint}
           onWatch={session.switchToWatch}
+          showDetected={showDetected}
         />
       ) : null;
     }

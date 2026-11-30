@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { findUnit, type Lesson } from "../domain/curriculum";
 import { lessonRowStatuses, unitProgress, type LessonRowStatus, type UnitProgress } from "../domain/progress";
-import { useCompletions } from "./useCompletions";
+import { useCompletedSet } from "./useCompletedSet";
 
 export type { LessonRowStatus };
 
@@ -14,14 +14,16 @@ export function useUnit(unitId: number): {
   error: Error | null;
   notFound: boolean;
 } {
-  const { data: completions, isPending, error } = useCompletions();
+  const { completed, demo, isPending, error } = useCompletedSet();
   const result = useMemo(() => {
-    if (!completions) return undefined;
-    const completed = new Set(completions.map((c) => c.lessonId));
-    const progress = unitProgress(completed).find((u) => u.unit.id === unitId);
+    if (!completed) return undefined;
+    const progress = unitProgress(completed, { demo }).find((u) => u.unit.id === unitId);
     if (!progress) return undefined;
-    const statuses = lessonRowStatuses(progress, completed);
+    const statuses = lessonRowStatuses(progress, completed, { demo });
     return { progress, rows: progress.unit.lessons.map((lesson, i) => ({ lesson, status: statuses[i] })) };
-  }, [completions, unitId]);
-  return { data: result, isPending, error, notFound: !findUnit(unitId) };
+  }, [completed, demo, unitId]);
+  // The demo unit doesn't exist outside demo mode. Wait for the profile (completed) before deciding.
+  const unit = findUnit(unitId);
+  const notFound = !unit || (unit.demo && !!completed && !demo);
+  return { data: result, isPending, error, notFound };
 }

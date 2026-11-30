@@ -15,3 +15,8 @@ Lesson page at `/lesson/$lessonId` (wireframes §3, S.1–S.30). The route keeps
 - Handshape notes render only when `flags.showHandshapeNotes` (src/config/flags.ts) and the sign has one.
 - Culture shows a ghost "draft" badge while `note.draft`; this is the one approved badge.
 - `LessonComplete` uses the shared `SessionSummary`. Next lesson links to the next row in the unit; for the last row it becomes an icon button back to the unit.
+
+**Demo unit detected label (2026-11-30):** in the demo unit (`DEMO_UNIT_ID`), Learn and Sign show `DetectedLabel` under
+the camera: the model's own top label for the last judged clip and its probability (`AttemptResult.detected`, via
+`useSignAttempts().detected`). It ignores the allowed set and the M/N, R/U families, so an M graded correct can
+read N. Display only; grading is unchanged.

@@ -1,13 +1,18 @@
-import { Outlet } from '@tanstack/react-router'
-import Sidebar from './Sidebar'
+import { Outlet } from "@tanstack/react-router"
+import Sidebar from "./Sidebar"
 
 export default function AppShell() {
   return (
-    <div className="drawer drawer-open">
-      <input id="app-sidebar" type="checkbox" className="drawer-toggle" aria-label="Sidebar" />
-      {/* Sidebar is a w-16 rail that overlays to w-56 on hover. pl-48 keeps the content left edge at 16rem, past the hover overlay so it never covers content. */}
-      <main className="drawer-content py-6 px-48">
-        <div className="w-full">
+    <div className="signify-app drawer drawer-open" data-theme="signify">
+      <input
+        id="app-sidebar"
+        type="checkbox"
+        className="drawer-toggle"
+        aria-label="Sidebar"
+      />
+      {/* The desktop gutter reserves room for the hover overlay without moving the page. */}
+      <main className="signify-main drawer-content">
+        <div className="mx-auto w-full max-w-5xl">
           <Outlet />
         </div>
       </main>
