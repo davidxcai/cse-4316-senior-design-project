@@ -30,7 +30,7 @@ export default function SignStep({ task, record, canNext, onNext, onResult, onHi
   const camera = useSignCamera();
   const done = record?.correct === true;
   const showClip = done || record?.hinted === true;
-  const { phase, verdict } = useSignAttempts({ camera, task, active: !done, onResult });
+  const { phase, verdict, reason } = useSignAttempts({ camera, task, active: !done, onResult });
   const awaitingNext = done && canNext;
   const { phase: nextPhase } = useNextDetection({ camera, enabled: awaitingNext, onNext });
   const info = signInfo(task.item);
@@ -38,7 +38,7 @@ export default function SignStep({ task, record, canNext, onNext, onResult, onHi
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className={`grid w-full items-start gap-4 ${showClip ? "md:grid-cols-[2fr_1fr]" : "max-w-2xl"}`}>
-        <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict ?? (done ? "correct" : null)} onWatch={onWatch} />
+        <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict ?? (done ? "correct" : null)} reason={reason} onWatch={onWatch} />
         {showClip && <SignVideo clip={info.clip} />}
       </div>
       <h2 className="text-3xl font-bold">{info.label}</h2>

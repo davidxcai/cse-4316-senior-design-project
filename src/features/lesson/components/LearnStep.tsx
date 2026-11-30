@@ -32,7 +32,7 @@ export default function LearnStep({ task, reps, canNext, onNext, onResult, onWat
   const { item, allowed } = task;
   const watchOnly = allowed === null;
   const awaitingNext = !watchOnly && canNext;
-  const { phase, verdict } = useSignAttempts({
+  const { phase, verdict, reason } = useSignAttempts({
     camera,
     task: allowed ? { item, allowed } : null,
     active: !awaitingNext,
@@ -45,7 +45,7 @@ export default function LearnStep({ task, reps, canNext, onNext, onResult, onWat
       <div className={`grid w-full items-start gap-4 ${watchOnly ? "max-w-2xl" : "md:grid-cols-2"}`}>
         <SignVideo clip={signInfo(item).clip} className="w-full" />
         <div className={watchOnly ? "hidden" : ""}>
-          <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict} onWatch={onWatch} />
+          <LessonCamera camera={camera} phase={awaitingNext ? nextPhase : phase} verdict={verdict} reason={reason} onWatch={onWatch} />
         </div>
       </div>
       <SignCaption item={item} />

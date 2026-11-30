@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { itemKey } from "../../../domain/signContent";
 import type { AttemptVerdict } from "../../../domain/lessonSession";
 import type { SignCamera } from "../../../hooks/useSignCamera";
-import type { AttemptPhase, Item } from "../../../recognition";
+import type { AttemptPhase, AttemptReason, Item } from "../../../recognition";
 
 /** How long a verdict stays on screen before the next attempt starts. */
 const FEEDBACK_MS = 1200;
@@ -25,7 +25,7 @@ export function useSignAttempts({ camera, task, active, onResult }: Args) {
   const { status, attempt } = camera;
   const key = task ? itemKey(task.item) : null;
   const [phase, setPhase] = useState<AttemptPhase | null>(null);
-  const [shown, setShown] = useState<{ key: string; verdict: AttemptVerdict } | null>(null);
+  const [shown, setShown] = useState<{ key: string; verdict: AttemptVerdict; reason?: AttemptReason } | null>(null);
   const [round, setRound] = useState(0);
   // latest callback/task live in refs so a new object for the same item never restarts an attempt mid-recording
   const onResultRef = useRef(onResult);
@@ -43,7 +43,7 @@ export function useSignAttempts({ camera, task, active, onResult }: Args) {
     attempt({ expect: t.item, allowed: t.allowed }, { signal: ac.signal, onPhase: setPhase })
       .then((r) => {
         setPhase(null);
-        setShown({ key, verdict: r.verdict });
+        setShown({ key, verdict: r.verdict, reason: r.reason });
         onResultRef.current(r.verdict);
         timer = setTimeout(() => {
           setShown(null);
@@ -60,5 +60,9 @@ export function useSignAttempts({ camera, task, active, onResult }: Args) {
     };
   }, [status, active, key, round, attempt]);
 
-  return { phase, verdict: shown && shown.key === key ? shown.verdict : null };
+  return {
+    phase,
+    verdict: shown && shown.key === key ? shown.verdict : null,
+    reason: shown && shown.key === key ? shown.reason : undefined,
+  };
 }

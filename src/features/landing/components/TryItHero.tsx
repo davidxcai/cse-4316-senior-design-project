@@ -11,7 +11,7 @@ export default function TryItHero() {
     <section className="mx-auto w-full max-w-5xl px-4 py-8">
       <div className="grid gap-4 md:grid-cols-2">
         <SignVideo clip={HELLO_CLIP} />
-        <CameraView camera={demo.camera} phase={demo.phase} verdict={demo.verdict} />
+        <CameraView camera={demo.camera} phase={demo.phase} verdict={demo.verdict} reason={demo.reason} />
       </div>
       <div className="mt-6 flex flex-col items-center gap-4">
         <h1 className="text-3xl font-bold">HELLO</h1>
