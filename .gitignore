@@ -13,3 +13,5 @@ public/model/fixture.json
 .DS_Store
 supabase/.temp
 scripts/.cache
+docs/
+.tanstack/

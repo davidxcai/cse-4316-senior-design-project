@@ -22,6 +22,19 @@ LESSONS = {
     "fist letters": list("ASTMNE"),
     "digits 1-9": list("123456789"),
 }
+# Confusable letter classes, derived from handshape/train_hs.py --cv (2026-11-29). A letter clip counts as
+# correct when the top-ranked lesson letter is any member of its group (symmetric). J and Z are excluded
+# (the app routes them through the motion model); digits are decided separately and are not affected.
+# Bidirectional off-diagonal confusion from the CV matrix:
+#   R<->U (49/47): crossed vs parallel two-finger -- both letters clearly low (0.80/0.81).
+#   M<->N (19/25): thumb-tucked fist family -- both clearly low (0.84/0.76).
+# Not folded (matrix shows them clean or the confusion is out of scope):
+#   S/T/E/A are 1.00; S has zero confusion, N->T (25) and M->E (22) are one-way into 100%-clean letters.
+#   I's only confusion is J (motion); W's is 6 (digit); V->K / X->P / C->O are one-way into clean letters.
+CONFUSABLES = {
+    "M": ["M", "N"], "N": ["M", "N"],
+    "R": ["R", "U"], "U": ["R", "U"],
+}
 CLIP = 10
 SAME_KIND = False
 
@@ -78,7 +91,12 @@ def verdicts(L, temp, min_mass, min_share, lesson, target):
     pr = p[:, [CLASSES.index(c) for c in cand]]
     mass, best = pr.sum(1), pr.argmax(1)
     share = pr.max(1) / np.maximum(mass, 1e-12)
-    return np.where(mass < min_mass, "r", np.where(share < min_share, "r", np.where(best == 0, "c", "w")))
+    top = np.array(cand)[best]  # per-clip top-ranked lesson class
+    if target.isalpha():        # letters: a confusable neighbor also counts as correct
+        correct = np.isin(top, CONFUSABLES.get(target, [target]))
+    else:                       # digits: only the exact target is correct
+        correct = best == 0
+    return np.where(mass < min_mass, "r", np.where(share < min_share, "r", np.where(correct, "c", "w")))
 
 
 def score(pos, out, cfg, lesson):
@@ -103,7 +121,7 @@ def show(tag, s):
           f"random sign {s['out_c']:.4f}  |  random sign rejected {s['out_r']:.2f}")
 
 
-GRID = list(itertools.product([1.0, 1.5, 2.0], [0.2, 0.3, 0.4, 0.5, 0.6, 0.7], [0.4, 0.5, 0.6, 0.7]))
+GRID = list(itertools.product([1.0, 1.5, 2.0], [0.2, 0.3, 0.4, 0.5, 0.6, 0.7], [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]))
 DEFAULT = (1.0, 0.2, 0.4)
 
 
@@ -153,7 +171,7 @@ if __name__ == "__main__":
     for name, lesson in LESSONS.items():
         digits = name.startswith("digits")
         H, OH = (d_held, d_out) if digits else (held, out_held)
-        for cfg in ([(1.0, 0.7, 0.7), (1.0, 0.6, 0.6)] if digits else [(1.0, 0.5, 0.4), (1.0, 0.4, 0.4)]):
+        for cfg in ([(1.0, 0.7, 0.7), (1.0, 0.6, 0.6)] if digits else [(1.0, 0.2, 0.4), (1.0, 0.2, 0.3), (1.0, 0.2, 0.2)]):
             show(f"{name} T={cfg[0]} mass={cfg[1]} share={cfg[2]}", score(H, OH, cfg, lesson))
 
     SAME_KIND = True
@@ -163,5 +181,5 @@ if __name__ == "__main__":
         T, H, OT, OH = (d_tune, d_held, d_out, d_out) if digits else (tune, held, out_tune, out_held)
         cfg, _ = pick([(c, score(T, OT, c, lesson)) for c in GRID])
         show(f"{name} tuned {cfg}", score(H, OH, cfg, lesson))
-        for c in ([(1.0, 0.7, 0.7)] if digits else [(1.0, 0.5, 0.4), (1.0, 0.6, 0.4), (1.0, 0.6, 0.5)]):
+        for c in ([(1.0, 0.7, 0.7)] if digits else [(1.0, 0.2, 0.4), (1.0, 0.2, 0.3), (1.0, 0.2, 0.2)]):
             show(f"{name} {c}", score(H, OH, c, lesson))

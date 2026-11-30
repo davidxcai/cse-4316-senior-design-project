@@ -3,3 +3,4 @@ data/
 __pycache__/
 models/
 runs/*/*.pt
+handshape/crops_preview/

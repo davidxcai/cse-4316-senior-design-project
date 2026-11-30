@@ -3,7 +3,7 @@ import type { Frame } from "../../types/sign";
 /**
  * Static handshape classifier for letters and digits (ml/handshape/train_hs.py, trained on ASL-HG).
  * Classes come from public/model/handshape_labels.json: A-Z and 1-9. 0 is scored with O (same handshape in ASL);
- * J and Z here are only their end-poses, the moving letters are judged by motionLetters.ts.
+ * J and Z here are only their end-poses, the moving letters are judged by the motion_letters model.
  *
  * The feature code below must match `features` and `clip_probs` in train_hs.py.
  */

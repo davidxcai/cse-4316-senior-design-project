@@ -1,0 +1,24 @@
+9644 samples (1899 from 136 ASL Citizen clips), 35 classes, 34 signers; held-out digit clips 144
+fold test=[np.str_('P1'), np.str_('P2')]  acc 0.963
+fold test=[np.str_('P3'), np.str_('P4')]  acc 0.909
+fold test=[np.str_('P5'), np.str_('P6')]  acc 0.923
+fold test=[np.str_('P7'), np.str_('P8')]  acc 0.891
+fold test=[np.str_('P9'), np.str_('P10')]  acc 0.907
+/Volumes/Extreme SSD/coding-projects/cse-4316-senior-design-project/ml/handshape/train_hs.py:134: RuntimeWarning: invalid value encountered in scalar divide
+  print("per class:", "  ".join(f"{c}:{correct[i]/total[i]:.2f}" for i, c in enumerate(CLASSES)))
+
+CV accuracy (unseen signers) 0.918
+per class: A:1.00  B:1.00  C:0.92  D:1.00  E:1.00  F:1.00  G:0.98  H:0.99  I:0.80  J:0.84  K:1.00  L:1.00  M:0.84  N:0.76  O:0.99  P:0.99  Q:0.99  R:0.80  S:1.00  T:1.00  U:0.81  V:0.88  W:0.60  X:0.87  Y:1.00  Z:0.80  1:nan  2:nan  3:nan  4:nan  5:1.00  6:0.63  7:1.00  8:1.00  9:1.00
+top confusions (true->pred: count): W->6:100, 6->W:93, I->J:50, R->U:49, U->R:47, J->I:40, Z->X:26, N->T:25, V->K:25, N->M:25, Z->D:24, X->P:23, M->E:22, C->O:21, M->N:19
+
+ASL Citizen digits, held-out signers (144 clips), lesson masked to digits (O = 0):
+  1  16/16   unmasked top-1 when wrong: 
+  2  18/18   unmasked top-1 when wrong: 
+  3  17/17   unmasked top-1 when wrong: 
+  4  17/17   unmasked top-1 when wrong: 
+  6  14/15   unmasked top-1 when wrong: R
+  7  16/16   unmasked top-1 when wrong: 
+  8  15/15   unmasked top-1 when wrong: 
+  9  15/15   unmasked top-1 when wrong: 
+  O  15/15   unmasked top-1 when wrong: 
+  overall 143/144 = 0.993

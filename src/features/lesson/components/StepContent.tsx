@@ -24,6 +24,8 @@ export default function StepContent({ plan, session }: Props) {
         <LearnStep
           task={task}
           reps={session.learnReps}
+          canNext={session.canNext}
+          onNext={session.next}
           onResult={session.recordLearn}
           onWatch={session.switchToWatch}
         />
@@ -50,6 +52,8 @@ export default function StepContent({ plan, session }: Props) {
         <SignStep
           task={task}
           record={session.signRecord}
+          canNext={session.canNext}
+          onNext={session.next}
           onResult={session.recordSign}
           onHint={session.showSignHint}
           onWatch={session.switchToWatch}

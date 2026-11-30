@@ -31,15 +31,40 @@ export type SignDecisionConfig = typeof SIGN_DECISION_DEFAULTS;
  * Same rule for letters and digits (handshape model; the "logits" are log clip-averaged probabilities).
  * Letters are decided with the digit classes removed first (lessons never mix the two, and digits otherwise soak up
  * the mass of same-shaped letters: W/6, V/2, O/0); digits use the full distribution.
- * Tuned with ml/handshape/eval_thresholds.py (2026-11-05) on held-out signers, per lesson target:
- *   letters A-Z   accept 94%, random sign accepted 1.2%      fist letters (A S T M N E)  97%, 1.6%
- *   digits 1-9    accept 98%, random sign accepted 2.0%      (no held-out fluent clips of 5)
+ * Tuned with ml/handshape/eval_thresholds.py on held-out signers. With confusable letters graded as a
+ * family (confusables.ts), the class-aware re-tune (2026-11-29) picked minAllowedMass 0.2 for letters:
+ *   letters A-Z   accept 95.8%, random sign accepted 1.4%    digits 1-9   98%, random sign 2.0%
  * Letter positives are ASL-HG stills grouped into pseudo-clips, so expect less on webcam.
+ *
+ * 2026-11-29 follow-up: a fist-letter image-crop CNN (ml/handshape/train_img.py) was tried as a replacement
+ * for the confusables but LOST to the landmark model on held-out signers (0.790 vs 0.931 overall; M 0.528 vs
+ * 0.836, N 0.628 vs 0.756), so the confusable families stay. Correct fist letters were still being refused as
+ * "unsure" on webcam, so letter minShare is relaxed 0.4 -> 0.3 (held-out: accept 95.8% -> 96.6%, random sign
+ * accepted 1.5% -> 2.3%). The worst single letter stays ~50% either way: that is a model-accuracy limit
+ * (M->E, N->T one-way confusions the confusables do not fold), not a rejection-threshold limit.
  */
 export const HANDSHAPE_DECISION_DEFAULTS: { letter: SignDecisionConfig; number: SignDecisionConfig } = {
-  letter: { temperature: 1, minAllowedMass: 0.6, minShare: 0.4 },
+  letter: { temperature: 1, minAllowedMass: 0.2, minShare: 0.3 },
   number: { temperature: 1, minAllowedMass: 0.7, minShare: 0.7 },
 };
+
+/**
+ * Movement-sign models (number_motion: TEN/ELEVEN/TWELVE/THIRTEEN/FOURTEEN/FIFTEEN/OTHER; motion_letters: J/Z/OTHER).
+ * The OTHER class is left out
+ * of the candidates, so its probability acts as the out-of-set mass: a clip that looks like a static digit/letter
+ * (or like nothing) is rejected before J/Z or 10/11 is even considered. Chosen from the held-out probability
+ * margins (see ml/train_motion_*.py): correct signs hold ~0.75-0.9 of mass, static signs ~0.1.
+ */
+export const MOTION_DECISION_DEFAULTS: SignDecisionConfig = { temperature: 1, minAllowedMass: 0.4, minShare: 0.5 };
+
+/**
+ * The "NEXT" command detector (next.onnx: NEXT/OTHER). NEXT is the only allowed class, so minShare is moot;
+ * minAllowedMass is the threshold on P(NEXT), with the OTHER class as the out-of-set mass. Picked from the
+ * held-out margins in ml/train_next.py: 0.5 accepts 92% of NEXT (12/13) and wrongly accepts 5% of OTHER (2/40);
+ * 0.6 accepts 77% of NEXT and 0% of OTHER. A false advance is the worse failure, but so is making the learner
+ * sign NEXT twice — 0.5 is the balance. (15 train clips; treat these numbers as optimistic.)
+ */
+export const NEXT_DECISION_DEFAULTS: SignDecisionConfig = { temperature: 1, minAllowedMass: 0.5, minShare: 0.5 };
 
 export interface SignCandidate {
   item: Item;

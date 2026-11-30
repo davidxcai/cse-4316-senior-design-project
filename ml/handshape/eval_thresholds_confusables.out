@@ -1,0 +1,43 @@
+3097 ASL-HG pseudo-clips, 2356 random-sign clips
+  fold [np.str_('P1'), np.str_('P2')] trained
+  fold [np.str_('P3'), np.str_('P4')] trained
+  fold [np.str_('P5'), np.str_('P6')] trained
+  fold [np.str_('P7'), np.str_('P8')] trained
+  fold [np.str_('P9'), np.str_('P10')] trained
+
+letters A-Z:
+  current default, held-out    accept 0.958 (worst 0.50)  false-accept: classmate 0.0079  random sign 0.0143  |  random sign rejected 0.71
+  tuned T=1.0 mass=0.2 share=0.4 accept 0.976 (worst 0.80)  false-accept: classmate 0.0070  random sign 0.0152  |  random sign rejected 0.70
+    same, held-out             accept 0.958 (worst 0.50)  false-accept: classmate 0.0079  random sign 0.0143  |  random sign rejected 0.71
+
+fist letters:
+  current default, held-out    accept 1.000 (worst 1.00)  false-accept: classmate 0.0667  random sign 0.0639  |  random sign rejected 0.76
+  tuned T=2.0 mass=0.6 share=0.4 accept 0.047 (worst 0.00)  false-accept: classmate 0.0083  random sign 0.0000  |  random sign rejected 1.00
+    same, held-out             accept 0.042 (worst 0.00)  false-accept: classmate 0.0083  random sign 0.0000  |  random sign rejected 1.00
+
+digits 1-9:
+  current default, held-out    accept 1.000 (worst 1.00)  false-accept: classmate 0.0000  random sign 0.0719  |  random sign rejected 0.38
+  tuned T=1.0 mass=0.7 share=0.7 accept 0.927 (worst 0.67)  false-accept: classmate 0.0000  random sign 0.0196  |  random sign rejected 0.83
+    same, held-out             accept 0.979 (worst 0.83)  false-accept: classmate 0.0000  random sign 0.0196  |  random sign rejected 0.83
+
+chosen: {'letters A-Z': (1.0, 0.2, 0.4), 'fist letters': (2.0, 0.6, 0.4), 'digits 1-9': (1.0, 0.7, 0.7)}
+
+per-kind configs, held-out:
+  letters A-Z T=1.0 mass=0.5 share=0.4 accept 0.927 (worst 0.25)  false-accept: classmate 0.0079  random sign 0.0125  |  random sign rejected 0.74
+  letters A-Z T=1.0 mass=0.4 share=0.4 accept 0.930 (worst 0.33)  false-accept: classmate 0.0079  random sign 0.0132  |  random sign rejected 0.73
+  fist letters T=1.0 mass=0.5 share=0.4 accept 1.000 (worst 1.00)  false-accept: classmate 0.0667  random sign 0.0182  |  random sign rejected 0.92
+  fist letters T=1.0 mass=0.4 share=0.4 accept 1.000 (worst 1.00)  false-accept: classmate 0.0667  random sign 0.0272  |  random sign rejected 0.89
+  digits 1-9 T=1.0 mass=0.7 share=0.7 accept 0.979 (worst 0.83)  false-accept: classmate 0.0000  random sign 0.0196  |  random sign rejected 0.83
+  digits 1-9 T=1.0 mass=0.6 share=0.6 accept 1.000 (worst 1.00)  false-accept: classmate 0.0000  random sign 0.0287  |  random sign rejected 0.75
+
+same-kind softmax, held-out:
+  letters A-Z tuned (1.0, 0.2, 0.4) accept 0.958 (worst 0.50)  false-accept: classmate 0.0079  random sign 0.0146  |  random sign rejected 0.70
+  letters A-Z (1.0, 0.5, 0.4)  accept 0.958 (worst 0.50)  false-accept: classmate 0.0079  random sign 0.0146  |  random sign rejected 0.70
+  letters A-Z (1.0, 0.6, 0.4)  accept 0.958 (worst 0.50)  false-accept: classmate 0.0079  random sign 0.0146  |  random sign rejected 0.70
+  letters A-Z (1.0, 0.6, 0.5)  accept 0.942 (worst 0.50)  false-accept: classmate 0.0071  random sign 0.0091  |  random sign rejected 0.81
+  fist letters tuned (2.0, 0.7, 0.4) accept 0.029 (worst 0.00)  false-accept: classmate 0.0058  random sign 0.0001  |  random sign rejected 1.00
+  fist letters (1.0, 0.5, 0.4) accept 1.000 (worst 1.00)  false-accept: classmate 0.0667  random sign 0.0376  |  random sign rejected 0.86
+  fist letters (1.0, 0.6, 0.4) accept 1.000 (worst 1.00)  false-accept: classmate 0.0667  random sign 0.0237  |  random sign rejected 0.90
+  fist letters (1.0, 0.6, 0.5) accept 1.000 (worst 1.00)  false-accept: classmate 0.0667  random sign 0.0212  |  random sign rejected 0.92
+  digits 1-9 tuned (2.0, 0.2, 0.5) accept 0.929 (worst 0.60)  false-accept: classmate 0.0000  random sign 0.0183  |  random sign rejected 0.85
+  digits 1-9 (1.0, 0.7, 0.7)   accept 0.990 (worst 0.92)  false-accept: classmate 0.0000  random sign 0.0357  |  random sign rejected 0.70

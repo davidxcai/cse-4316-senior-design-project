@@ -42,14 +42,11 @@ export interface AttemptOptions {
 
 /**
  * Why an attempt was rejected or judged wrong.
- *  out-of-set       the clip resembles none of the allowed items (rejected)
- *  unsure           it resembles several allowed items about equally (rejected)
- *  no-hand          no usable hand was tracked (rejected)
- *  wrong-handshape  J/Z: the handshape was never held (wrong)
- *  no-motion        J/Z: the hand did not trace the letter (wrong; e.g. a static I)
- *  wrong-path       J/Z: the hand moved, but not in the letter's shape (wrong)
+ *  out-of-set  the clip resembles none of the allowed items (rejected)
+ *  unsure      it resembles several allowed items about equally (rejected)
+ *  no-hand     no usable hand was tracked (rejected)
  */
-export type AttemptReason = "out-of-set" | "unsure" | "no-hand" | "wrong-handshape" | "no-motion" | "wrong-path";
+export type AttemptReason = "out-of-set" | "unsure" | "no-hand";
 
 export interface AttemptResult {
   /** correct = it was `expected`; wrong = it was confidently something else; rejected = no confident answer */

@@ -9,7 +9,7 @@
  *   isRecognizable(item)                                      // sync; false = skip the produce step
  */
 export { RecognizerProvider, useRecognizer } from "./context";
-export { isRecognizable } from "./vocab";
+export { isRecognizable, nextItem } from "./vocab";
 export { RecognizerError } from "./types";
 export type {
   AttemptOptions,

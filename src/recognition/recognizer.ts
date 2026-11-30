@@ -1,12 +1,12 @@
 import type { drawDetection } from "../lib/drawLandmarks";
 import type { HandshapeModel } from "../lib/handshapeModel";
 import type { Landmarkers } from "../lib/landmarkers";
-import type { SignModel } from "../lib/signModel";
-import { checkMotionLetter } from "../lib/fingerspell/motionLetters";
+import type { SequenceModel } from "../lib/signModel";
 import { preprocess } from "../lib/preprocess";
 import { Segmenter } from "../lib/segmenter";
 import type { Frame } from "../types/sign";
-import { decideSign, HANDSHAPE_DECISION_DEFAULTS, type SignCandidate } from "./decide";
+import { confusableIndices } from "./confusables";
+import { decideSign, HANDSHAPE_DECISION_DEFAULTS, MOTION_DECISION_DEFAULTS, NEXT_DECISION_DEFAULTS, type SignCandidate } from "./decide";
 import {
   RecognizerError,
   type AttemptOptions,
@@ -17,11 +17,14 @@ import {
   type RecognizerStatus,
   type StartOptions,
 } from "./types";
-import { handshapeLabelOf, isRecognizable, itemKey, labelsFor, motionLetterOf } from "./vocab";
+import { handshapeLabelOf, isNext, isRecognizable, itemKey, labelsFor, motionLetterOf, numberMotionLabelOf } from "./vocab";
 
 interface Models {
   landmarkers: Landmarkers;
-  sign: SignModel;
+  sign: SequenceModel;
+  numberMotion: SequenceModel;
+  motionLetters: SequenceModel;
+  next: SequenceModel;
   draw: typeof drawDetection;
   handshape: HandshapeModel;
 }
@@ -39,10 +42,14 @@ function loadModels(): Promise<Models> {
   modelsPromise ??= Promise.all([
     import("../lib/landmarkers").then((m) => m.createLandmarkers()),
     import("../lib/signModel").then((m) => m.loadSignModel()),
+    import("../lib/signModel").then((m) => m.loadNumberMotionModel()),
+    import("../lib/signModel").then((m) => m.loadMotionLettersModel()),
+    import("../lib/signModel").then((m) => m.loadNextModel()),
     import("../lib/drawLandmarks").then((m) => m.drawDetection),
     import("../lib/handshapeModel").then((m) => m.loadHandshapeModel()),
   ])
-    .then(([landmarkers, sign, draw, handshape]) => ({ landmarkers, sign, draw, handshape }))
+    .then(([landmarkers, sign, numberMotion, motionLetters, next, draw, handshape]) =>
+      ({ landmarkers, sign, numberMotion, motionLetters, next, draw, handshape }))
     .catch((e) => {
       modelsPromise = null; // allow a retry
       throw new RecognizerError("model-load", "Could not load the recognition models", { cause: e });
@@ -308,7 +315,7 @@ export class Recognizer {
 
     const v = this.video;
     const aspect = v && v.videoHeight ? v.videoWidth / v.videoHeight : 4 / 3;
-    const { sign, handshape } = this.models!;
+    const { sign, handshape, numberMotion, motionLetters, next } = this.models!;
     const candidates = (indicesOf: (item: Item) => number[]) => {
       const cand = (item: Item): SignCandidate | null => {
         const indices = indicesOf(item).filter((i) => i >= 0);
@@ -319,14 +326,40 @@ export class Recognizer {
       return { expected, allowed: (req.allowed ?? []).map(cand).filter((c): c is SignCandidate => c !== null) };
     };
 
-    // J, Z: handshape + traced path
+    // "NEXT" command sign: its own binary detector (NEXT/OTHER). Only reachable when a lesson arms it after the
+    // current word is complete. NEXT is the only allowed class, so OTHER's probability is the out-of-set mass.
+    if (isNext(expect)) {
+      const input = preprocess(frames);
+      if (!input) return rejected("no-hand");
+      const idx = next.labels.indexOf("NEXT");
+      if (idx < 0) throw new Error("attempt(): the loaded next model has no NEXT label");
+      const expected: SignCandidate = { item: expect, indices: [idx] };
+      const allowed: SignCandidate[] = (req.allowed ?? []).filter(isNext).map((item) => ({ item, indices: [idx] }));
+      return decideSign(await next.logits(input), expected, allowed, NEXT_DECISION_DEFAULTS);
+    }
+
+    // J, Z: trained motion classifier (the OTHER class holds the reject mass, so a static letter is rejected)
     const letter = motionLetterOf(expect);
     if (letter) {
-      const check = checkMotionLetter(frames, letter, aspect);
-      if (check.verdict === "no-hand") return rejected("no-hand");
-      if (check.verdict !== "ok") return { verdict: "wrong", expected: expect, predicted: null, confidence: 0, reason: check.verdict };
-      // pathCost <= maxPathCost (0.2) when ok; map 0 -> 1, 0.2 -> 0.5
-      return { verdict: "correct", expected: expect, predicted: expect, confidence: Math.max(0, 1 - check.pathCost / 0.4) };
+      const input = preprocess(frames);
+      if (!input) return rejected("no-hand");
+      const { expected, allowed } = candidates((item) => {
+        const l = motionLetterOf(item);
+        return l === undefined ? [] : [motionLetters.labels.indexOf(l)];
+      });
+      return decideSign(await motionLetters.logits(input), expected, allowed, MOTION_DECISION_DEFAULTS);
+    }
+
+    // numbers 10-15: trained movement-number classifier (static digits are the reject "OTHER" class)
+    const numberLabel = numberMotionLabelOf(expect);
+    if (numberLabel !== undefined) {
+      const input = preprocess(frames);
+      if (!input) return rejected("no-hand");
+      const { expected, allowed } = candidates((item) => {
+        const l = numberMotionLabelOf(item);
+        return l === undefined ? [] : [numberMotion.labels.indexOf(l)];
+      });
+      return decideSign(await numberMotion.logits(input), expected, allowed, MOTION_DECISION_DEFAULTS);
     }
 
     // other letters and digits 0-9: static handshape, judged against the allowed letters/digits only
@@ -337,7 +370,9 @@ export class Recognizer {
       const logp = expect.kind === "letter" ? raw.map((v, i) => (isLetter(handshape.labels[i]) ? v : -Infinity)) : raw;
       const { expected, allowed } = candidates((item) => {
         const l = handshapeLabelOf(item);
-        return l === undefined ? [] : [handshape.labels.indexOf(l)];
+        if (l === undefined) return [];
+        if (item === expect && expect.kind === "letter") return confusableIndices(expect.char, handshape.labels);
+        return [handshape.labels.indexOf(l)];
       });
       return decideSign(logp, expected, allowed, HANDSHAPE_DECISION_DEFAULTS[expect.kind]);
     }
